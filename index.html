@@ -204,19 +204,19 @@
             </div>
 
             <form id="login-form" class="space-y-4">
-                <div id="email-field-wrapper">
-                    <label class="block text-xs font-medium text-slate-300 mb-1.5">অ্যাডমিন ইমেইল</label>
+                <div id="admin-id-wrapper">
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">অ্যাডমিন আইডি</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                            <i class="fa-regular fa-envelope"></i>
+                            <i class="fa-solid fa-user-shield"></i>
                         </span>
-                        <input type="email" id="login-email" value="admin" required placeholder="admin@example.com"
-                            class="dark-input w-full pl-10 pr-4 py-3 rounded-xl text-sm">
+                        <input type="text" id="login-username" value="admin" required placeholder="admin"
+                            class="dark-input w-full pl-10 pr-4 py-3 rounded-xl text-sm font-semibold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1.5">অ্যাডমিন পাসওয়ার্ড / পিন</label>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">অ্যাডমিন পাসওয়ার্ড</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
                             <i class="fa-solid fa-shield-halved"></i>
@@ -236,11 +236,11 @@
                 </button>
             </form>
 
-            <!-- Demo / Quick Fill Helper -->
+            <!-- Quick Login Helper -->
             <div id="demo-hint-box" class="mt-4 p-3 bg-slate-900/70 rounded-xl border border-slate-800 text-xs text-slate-400">
                 <div class="flex items-center justify-between">
-                    <span>ডিফল্ট পিন: <code class="bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-bold">123456</code> (ভেতর থেকে বদলানো যাবে)</span>
-                    <button type="button" onclick="fillDemoLogin()" class="text-amber-400 font-semibold hover:underline">অটো-ফিল</button>
+                    <span>আইডি: <code class="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-400 font-bold">admin</code> | পাসওয়ার্ড: <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-400 font-bold">laboni</code></span>
+                    <button type="button" onclick="fillDemoLogin()" class="text-emerald-400 font-semibold hover:underline">অটো-ফিল</button>
                 </div>
             </div>
 
@@ -919,14 +919,14 @@
     <!-- ==================== FIREBASE SDK & APPLICATION LOGIC ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
         // Global State
         let fbApp = null, auth = null, db = null, storage = null;
         let isFirebaseMode = false;
-        let currentUser = null;
+        const ADMIN_WORKSPACE_ID = "ahad_ali_lelin_vault";
         let currentFriendCat = 'all';
 
         // Personalized Default Data for আহাদ আলী লেলিন
@@ -1013,19 +1013,15 @@
                 const badge = document.getElementById('firebase-status-badge');
                 badge.className = "inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
                 badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Firebase ক্লাউড সিঙ্ক যুক্ত</span>`;
-                document.getElementById('demo-hint-box').classList.add('hidden');
                 document.getElementById('header-mode-label').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Firebase ক্লাউড সক্রিয়</span>`;
 
-                onAuthStateChanged(auth, async (user) => {
-                    if (user) {
-                        currentUser = user;
-                        showApp();
-                        await loadAllFirebaseData();
-                    } else {
-                        currentUser = null;
-                        showLogin();
-                    }
-                });
+                if (sessionStorage.getItem('lelin_vault_logged_in') === 'true') {
+                    signInAnonymously(auth).catch(() => {});
+                    showApp();
+                    loadAllFirebaseData();
+                } else {
+                    showLogin();
+                }
             } catch (err) {
                 console.error("Firebase Init Error:", err);
                 showToast("Firebase কনফিগারেশনে ত্রুটি, লোকাল মোড চালু হলো।", "error");
@@ -1069,7 +1065,7 @@
         // ==================== AUTHENTICATION ====================
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
             const btn = document.getElementById('login-btn');
 
@@ -1077,20 +1073,31 @@
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>যাচাই করা হচ্ছে...</span>`;
 
             try {
-                if (isFirebaseMode) {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast("স্বাগতম আহাদ আলী লেলিন!", "success");
-                } else {
-                    const localPass = localStorage.getItem('lelin_vault_pin') || '123456';
-                    if (password === localPass) {
-                        sessionStorage.setItem('lelin_vault_logged_in', 'true');
-                        showApp();
-                        renderAllUI();
-                        showToast("স্বাগতম আহাদ আলী লেলিন!", "success");
-                    } else {
-                        throw new Error("ভুল পাসওয়ার্ড! ডিফল্ট পিন: 123456");
-                    }
+                const validUsernames = ['admin', 'এডমিন', 'অ্যাডমিন'];
+                const savedPass = localStorage.getItem('lelin_vault_pin') || 'laboni';
+
+                if (!validUsernames.includes(username)) {
+                    throw new Error("সঠিক অ্যাডমিন আইডি (admin) দিন!");
                 }
+                if (password !== savedPass) {
+                    throw new Error("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
+                }
+
+                sessionStorage.setItem('lelin_vault_logged_in', 'true');
+
+                if (isFirebaseMode) {
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (authErr) {
+                        console.warn("Anonymous auth fallback:", authErr);
+                    }
+                    showApp();
+                    await loadAllFirebaseData();
+                } else {
+                    showApp();
+                    renderAllUI();
+                }
+                showToast("স্বাগতম আহাদ আলী লেলিন!", "success");
             } catch (error) {
                 showToast(error.message || "লগইন ব্যর্থ হয়েছে!", "error");
             } finally {
@@ -1100,17 +1107,17 @@
         });
 
         window.handleLogout = async () => {
+            sessionStorage.removeItem('lelin_vault_logged_in');
             if (isFirebaseMode && auth) {
-                await signOut(auth);
-            } else {
-                sessionStorage.removeItem('lelin_vault_logged_in');
-                showLogin();
+                try { await signOut(auth); } catch (e) {}
             }
+            showLogin();
             showToast("ভুবন নিরাপদে লক করা হয়েছে।", "info");
         };
 
         window.fillDemoLogin = () => {
-            document.getElementById('login-password').value = localStorage.getItem('lelin_vault_pin') || "123456";
+            document.getElementById('login-username').value = "admin";
+            document.getElementById('login-password').value = localStorage.getItem('lelin_vault_pin') || "laboni";
         };
 
         window.togglePasswordVisibility = () => {
@@ -1138,8 +1145,8 @@
 
         // ==================== FIREBASE DATA SYNC ====================
         async function loadAllFirebaseData() {
-            if (!isFirebaseMode || !currentUser) return;
-            const uid = currentUser.uid;
+            if (!isFirebaseMode || !db) return;
+            const uid = ADMIN_WORKSPACE_ID;
             try {
                 const profSnap = await getDoc(doc(db, `users/${uid}/meta/profile`));
                 if (profSnap.exists()) {
@@ -1200,9 +1207,9 @@
         async function uploadImageAsset(file, folder) {
             if (!file) return null;
             const compressed = await compressImage(file);
-            if (isFirebaseMode && currentUser && storage) {
+            if (isFirebaseMode && storage) {
                 const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.jpg`;
-                const storageRef = ref(storage, `users/${currentUser.uid}/${folder}/${fileName}`);
+                const storageRef = ref(storage, `users/${ADMIN_WORKSPACE_ID}/${folder}/${fileName}`);
                 await uploadBytes(storageRef, compressed.blob);
                 return await getDownloadURL(storageRef);
             } else {
@@ -1259,8 +1266,8 @@
                     photo: photoUrl
                 };
 
-                if (isFirebaseMode && currentUser) {
-                    await setDoc(doc(db, `users/${currentUser.uid}/meta/profile`), updatedProfile);
+                if (isFirebaseMode && db) {
+                    await setDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/meta/profile`), updatedProfile);
                 }
                 appData.profile = updatedProfile;
                 if (!isFirebaseMode) saveLocalData();
@@ -1368,15 +1375,15 @@
                 };
 
                 if (editId) {
-                    if (isFirebaseMode && currentUser) {
-                        await updateDoc(doc(db, `users/${currentUser.uid}/diary`, editId), entryObj);
+                    if (isFirebaseMode && db) {
+                        await updateDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/diary`, editId), entryObj);
                     }
                     const idx = appData.diary.findIndex(d => d.id === editId);
                     if (idx !== -1) appData.diary[idx] = { id: editId, ...entryObj };
                     showToast("দিনলিপি আপডেট হয়েছে!", "success");
                 } else {
-                    if (isFirebaseMode && currentUser) {
-                        const docRef = await addDoc(collection(db, `users/${currentUser.uid}/diary`), entryObj);
+                    if (isFirebaseMode && db) {
+                        const docRef = await addDoc(collection(db, `users/${ADMIN_WORKSPACE_ID}/diary`), entryObj);
                         appData.diary.unshift({ id: docRef.id, ...entryObj });
                     } else {
                         appData.diary.unshift({ id: 'd_' + Date.now(), ...entryObj });
@@ -1398,8 +1405,8 @@
 
         window.deleteDiaryEntry = (id) => {
             openConfirmModal("এই দিনলিপিটি স্থায়ীভাবে মুছে ফেলতে চান?", async () => {
-                if (isFirebaseMode && currentUser) {
-                    await deleteDoc(doc(db, `users/${currentUser.uid}/diary`, id));
+                if (isFirebaseMode && db) {
+                    await deleteDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/diary`, id));
                 }
                 appData.diary = appData.diary.filter(d => d.id !== id);
                 if (!isFirebaseMode) saveLocalData();
@@ -1564,15 +1571,15 @@
                 }
 
                 if (editId) {
-                    if (isFirebaseMode && currentUser) {
-                        await updateDoc(doc(db, `users/${currentUser.uid}/${groupType}`, editId), personObj);
+                    if (isFirebaseMode && db) {
+                        await updateDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/${groupType}`, editId), personObj);
                     }
                     const idx = list.findIndex(x => x.id === editId);
                     if (idx !== -1) list[idx] = { id: editId, ...personObj };
                     showToast("তথ্য আপডেট হয়েছে!", "success");
                 } else {
-                    if (isFirebaseMode && currentUser) {
-                        const docRef = await addDoc(collection(db, `users/${currentUser.uid}/${groupType}`), personObj);
+                    if (isFirebaseMode && db) {
+                        const docRef = await addDoc(collection(db, `users/${ADMIN_WORKSPACE_ID}/${groupType}`), personObj);
                         list.unshift({ id: docRef.id, ...personObj });
                     } else {
                         list.unshift({ id: 'p_' + Date.now(), ...personObj });
@@ -1696,8 +1703,8 @@
             document.getElementById('detail-delete-btn').onclick = () => {
                 closeModal('modal-person-detail');
                 openConfirmModal(`"${p.name}"-এর তথ্য মুছে ফেলতে চান?`, async () => {
-                    if (isFirebaseMode && currentUser) {
-                        await deleteDoc(doc(db, `users/${currentUser.uid}/${groupType}`, id));
+                    if (isFirebaseMode && db) {
+                        await deleteDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/${groupType}`, id));
                     }
                     if (isFamily) {
                         appData.family = appData.family.filter(x => x.id !== id);
