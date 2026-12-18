@@ -199,9 +199,9 @@
             </form>
 
             <div class="mt-5 pt-4 border-t border-cyan-500/15 flex items-center justify-between text-xs">
-                <button type="button" onclick="openSettingsModal()" class="text-cyan-300 hover:text-cyan-200 font-medium flex items-center gap-1.5 py-1 transition">
-                    <i class="fa-solid fa-gear text-cyan-400"></i>
-                    <span>নিরাপত্তা ও ব্যাকআপ</span>
+                <button type="button" onclick="resetVaultAuth()" class="text-amber-300 hover:text-amber-200 font-medium flex items-center gap-1.5 py-1 transition">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>লগইন রিসেট</span>
                 </button>
                 <a href="https://ahedali254.github.io/Ahed-Ali-Lalin-/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-300 flex items-center gap-1 py-1 transition">
                     <i class="fa-solid fa-globe"></i>
@@ -643,13 +643,13 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'lelin_personal_vault_v3';
+        const STORAGE_KEY = 'lelin_personal_vault_v4';
         const DEFAULT_PHOTO = 'https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন';
 
         const defaultState = {
             auth: {
                 username: 'admin',
-                salt: 'lelin_vault_salt_v3',
+                salt: 'lelin_vault_salt_v4',
                 passwordHash: ''
             },
             profile: {
@@ -675,6 +675,7 @@
 
         let state = cloneState(defaultState);
         let friendFilterCat = 'all';
+        let storageAvailable = true;
 
         function cloneState(obj) {
             return JSON.parse(JSON.stringify(obj));
@@ -704,18 +705,8 @@
             return String(phone).replace(/[^0-9+]/g, '');
         }
 
-        async function hashPassword(password, salt) {
+        function computeHashSync(password, salt) {
             const str = `${salt}:${password}`;
-            if (window.crypto && window.crypto.subtle) {
-                try {
-                    const encoder = new TextEncoder();
-                    const data = encoder.encode(str);
-                    const digest = await crypto.subtle.digest('SHA-256', data);
-                    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-                } catch {
-                    // Fallback below for file:// contexts
-                }
-            }
             let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
             for (let i = 0; i < str.length; i++) {
                 const ch = str.charCodeAt(i);
@@ -724,7 +715,7 @@
             }
             h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
             h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+            return ((4294967296 * (2097151 & h2) + (h1 >>> 0)) >>> 0).toString(16);
         }
 
         function loadState() {
@@ -741,6 +732,7 @@
                     people: Array.isArray(parsed.people) ? parsed.people : cloneState(defaultState.people)
                 };
             } catch {
+                storageAvailable = false;
                 return cloneState(defaultState);
             }
         }
@@ -748,8 +740,10 @@
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                storageAvailable = true;
             } catch {
-                showToast('স্টোরেজ সীমা পূর্ণ হয়েছে (ছবির সাইজ কমিয়ে চেষ্টা করুন)।', 'error');
+                storageAvailable = false;
+                showToast('স্টোরেজ সীমা পূর্ণ বা ব্লক করা আছে।', 'error');
             }
         }
 
@@ -760,7 +754,7 @@
             el.className = `glass-card ${color} px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-xl fade-up`;
             el.textContent = msg;
             container.appendChild(el);
-            setTimeout(() => el.remove(), 2800);
+            setTimeout(() => el.remove(), 3000);
         }
 
         function togglePasswordVisibility() {
@@ -771,18 +765,38 @@
             icon.className = isPwd ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
         }
 
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const user = document.getElementById('login-username').value.trim();
-            const pass = document.getElementById('login-password').value;
-            const inputHash = await hashPassword(pass, state.auth.salt);
+        function resetVaultAuth() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+                sessionStorage.removeItem('lelin_vault_unlocked');
+            } catch {
+                // ignore
+            }
+            state = cloneState(defaultState);
+            state.auth.passwordHash = computeHashSync('laboni', state.auth.salt);
+            saveState();
+            document.getElementById('login-username').value = 'admin';
+            document.getElementById('login-password').value = '';
+            showToast('লগইন তথ্য ডিফল্টে রিসেট হয়েছে।');
+        }
 
-            if (user === state.auth.username && inputHash === state.auth.passwordHash) {
-                sessionStorage.setItem('lelin_vault_unlocked', '1');
-                unlockApp();
-                showToast('স্বাগতম! ভুবনে প্রবেশ করেছেন।');
-            } else {
-                showToast('ভুল আইডি বা পাসওয়ার্ড।', 'error');
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            try {
+                const user = document.getElementById('login-username').value.trim();
+                const pass = document.getElementById('login-password').value.trim();
+                const expectedHash = state.auth.passwordHash || computeHashSync('laboni', state.auth.salt);
+                const inputHash = computeHashSync(pass, state.auth.salt);
+
+                if (user === state.auth.username && inputHash === expectedHash) {
+                    try { sessionStorage.setItem('lelin_vault_unlocked', '1'); } catch {}
+                    unlockApp();
+                    showToast('স্বাগতম! ভুবনে প্রবেশ করেছেন।');
+                } else {
+                    showToast('ভুল আইডি বা পাসওয়ার্ড। (প্রয়োজনে "লগইন রিসেট" চাপুন)', 'error');
+                }
+            } catch {
+                showToast('লগইন যাচাইয়ে সমস্যা হয়েছে।', 'error');
             }
         });
 
@@ -794,7 +808,7 @@
         }
 
         function handleLogout() {
-            sessionStorage.removeItem('lelin_vault_unlocked');
+            try { sessionStorage.removeItem('lelin_vault_unlocked'); } catch {}
             document.getElementById('app-container').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
             document.getElementById('login-password').value = '';
@@ -977,12 +991,12 @@
             document.getElementById('settings-modal').classList.remove('hidden');
         }
 
-        async function updateAdminPassword() {
+        function updateAdminPassword() {
             const pwd = document.getElementById('new-admin-password').value.trim();
             if (pwd.length < 4) return showToast('কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।', 'error');
-            const newSalt = 'vault_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : String(Date.now()).slice(-8));
+            const newSalt = 'vault_' + Math.random().toString(36).slice(2, 10);
             state.auth.salt = newSalt;
-            state.auth.passwordHash = await hashPassword(pwd, newSalt);
+            state.auth.passwordHash = computeHashSync(pwd, newSalt);
             saveState();
             showToast('পাসওয়ার্ড আপডেট হয়েছে।');
             closeModal('settings-modal');
@@ -1180,15 +1194,25 @@
             draw();
         })();
 
-        (async function init() {
+        (function init() {
             state = loadState();
+            if (!state.auth.username) state.auth.username = 'admin';
+            if (!state.auth.salt) state.auth.salt = 'lelin_vault_salt_v4';
             if (!state.auth.passwordHash) {
-                state.auth.passwordHash = await hashPassword('laboni', state.auth.salt);
+                state.auth.passwordHash = computeHashSync('laboni', state.auth.salt);
                 saveState();
             }
+            if (!storageAvailable) {
+                const badge = document.getElementById('vault-status-badge');
+                if (badge) badge.textContent = 'অস্থায়ী মেমোরি মোড';
+            }
             renderProfile();
-            if (sessionStorage.getItem('lelin_vault_unlocked') === '1') {
-                unlockApp();
+            try {
+                if (sessionStorage.getItem('lelin_vault_unlocked') === '1') {
+                    unlockApp();
+                }
+            } catch {
+                // ignore
             }
         })();
     </script>
