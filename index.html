@@ -62,7 +62,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Interactive Constellation Canvas Background */
         #constellation-canvas {
             position: fixed;
             inset: 0;
@@ -73,7 +72,6 @@
             background: radial-gradient(circle at 72% 38%, #071e29 0%, #041016 52%, #02070a 100%);
         }
 
-        /* Neon Cyan Glow Accents */
         .cyan-glow-text {
             color: #22d3ee;
             text-shadow: 0 0 18px rgba(34, 211, 238, 0.45), 0 0 38px rgba(6, 182, 212, 0.22);
@@ -86,7 +84,6 @@
             box-shadow: 0 0 28px rgba(34, 211, 238, 0.35), inset 0 0 16px rgba(34, 211, 238, 0.25);
         }
 
-        /* Glassmorphic Dark Cards */
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
@@ -162,21 +159,20 @@
                 <h1 class="text-2xl sm:text-3xl font-bold text-white">আমি <span class="cyan-glow-text">আহাদ আলী লেলিন</span></h1>
                 <p class="text-xs text-slate-400 mt-1">শুধুমাত্র অ্যাডমিন প্রবেশাধিকার সংরক্ষিত</p>
 
-                <!-- Sync Mode Badge -->
-                <div id="firebase-status-badge" class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">
+                <div id="vault-status-badge" class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">
                     <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                    <span>Firestore ক্লাউড প্রস্তুত</span>
+                    <span>এনক্রিপ্টেড লোকাল ভল্ট সক্রিয়</span>
                 </div>
             </div>
 
-            <form id="login-form" class="space-y-4">
+            <form id="login-form" class="space-y-4" autocomplete="off">
                 <div>
                     <label class="block text-xs font-medium text-cyan-100/85 mb-1.5">অ্যাডমিন আইডি</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-cyan-400/80">
                             <i class="fa-solid fa-user-shield"></i>
                         </span>
-                        <input type="text" id="login-username" value="admin" required placeholder="admin"
+                        <input type="text" id="login-username" required placeholder="অ্যাডমিন আইডি দিন"
                             class="dark-input w-full pl-10 pr-4 py-3 rounded-xl text-sm font-semibold">
                     </div>
                 </div>
@@ -189,7 +185,7 @@
                         </span>
                         <input type="password" id="login-password" required placeholder="পাসওয়ার্ড দিন"
                             class="dark-input w-full pl-10 pr-11 py-3 rounded-xl text-sm">
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-300">
+                        <button type="button" onclick="togglePasswordVisibility()" aria-label="পাসওয়ার্ড দেখুন বা লুকান" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-300">
                             <i id="pwd-eye" class="fa-regular fa-eye"></i>
                         </button>
                     </div>
@@ -202,20 +198,12 @@
                 </button>
             </form>
 
-            <!-- Default Credential Hint -->
-            <div class="mt-4 p-3 bg-[#041219]/80 rounded-xl border border-cyan-500/15 text-xs text-slate-300">
-                <div class="flex items-center justify-between gap-2">
-                    <span>আইডি: <code class="bg-cyan-950 px-1.5 py-0.5 rounded text-cyan-300 font-bold">admin</code> | পাসওয়ার্ড: <code class="bg-cyan-950 px-1.5 py-0.5 rounded text-teal-300 font-bold">laboni</code></span>
-                    <button type="button" onclick="fillDemoLogin()" class="text-cyan-300 font-semibold hover:underline shrink-0">অটো-ফিল</button>
-                </div>
-            </div>
-
             <div class="mt-5 pt-4 border-t border-cyan-500/15 flex items-center justify-between text-xs">
-                <button type="button" onclick="openFirebaseSetupModal()" class="text-cyan-300 hover:text-cyan-200 font-medium flex items-center gap-1.5 py-1 transition">
-                    <i class="fa-solid fa-fire text-cyan-400"></i>
-                    <span>Firebase ও পাসওয়ার্ড সেটআপ</span>
+                <button type="button" onclick="openSettingsModal()" class="text-cyan-300 hover:text-cyan-200 font-medium flex items-center gap-1.5 py-1 transition">
+                    <i class="fa-solid fa-gear text-cyan-400"></i>
+                    <span>নিরাপত্তা ও ব্যাকআপ</span>
                 </button>
-                <a href="https://ahedali254.github.io/Ahed-Ali-Lalin-/" target="_blank" rel="noopener" class="text-slate-400 hover:text-cyan-300 flex items-center gap-1 py-1 transition">
+                <a href="https://ahedali254.github.io/Ahed-Ali-Lalin-/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-300 flex items-center gap-1 py-1 transition">
                     <i class="fa-solid fa-globe"></i>
                     <span>পোর্টফোলিও</span>
                 </a>
@@ -260,7 +248,7 @@
 
                 <!-- Settings & Lock -->
                 <div class="flex items-center gap-1.5">
-                    <button onclick="openFirebaseSetupModal()" title="সেটিংস, পাসওয়ার্ড ও Firebase" class="p-2.5 text-cyan-200 hover:text-white hover:bg-cyan-500/15 rounded-xl transition">
+                    <button onclick="openSettingsModal()" title="সেটিংস, পাসওয়ার্ড ও ব্যাকআপ" class="p-2.5 text-cyan-200 hover:text-white hover:bg-cyan-500/15 rounded-xl transition">
                         <i class="fa-solid fa-gear"></i>
                     </button>
                     <button onclick="handleLogout()" title="স্ক্রিন লক করুন" class="px-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
@@ -274,12 +262,10 @@
         <!-- Main Container -->
         <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8">
 
-            <!-- ==================== TAB 1: নীড়পাতা (HOME / ABOUT) ==================== -->
+            <!-- ==================== TAB 1: নীড়পাতা ==================== -->
             <section id="tab-home" class="tab-content fade-up space-y-6">
                 <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
                     <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-8">
-                        
-                        <!-- Left Intro & Portfolio Highlights -->
                         <div class="w-full lg:w-[63%] space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-400/30">
@@ -303,27 +289,25 @@
 
                             <p id="profile-bio-display" class="text-slate-300 text-sm sm:text-[15.5px] leading-relaxed whitespace-pre-line"></p>
 
-                            <!-- Skill & Background Chips -->
                             <div class="flex flex-wrap gap-2 pt-1">
-                                <span id="chip-work" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
                                     <i class="fa-solid fa-shield-halved text-cyan-400"></i>
                                     <span>VSO (OP) - ইউনাইটেড গ্রুপ</span>
                                 </span>
-                                <span id="chip-edu" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
                                     <i class="fa-solid fa-graduation-cap text-cyan-400"></i>
                                     <span>এমএসএস (অর্থনীতি), জয়পুরহাট সরকারি কলেজ</span>
                                 </span>
-                                <span id="chip-typing" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
                                     <i class="fa-solid fa-keyboard text-cyan-400"></i>
-                                    <span>টাইপিং: ৩০ WPM (EN) / ২৫ WPM (BN)</span>
+                                    <span>টাইপিং: ৩৫+ WPM | ৯৫% নির্ভুলতা</span>
                                 </span>
-                                <span id="chip-arts" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#04141c]/90 text-cyan-100 border border-cyan-500/25 flex items-center gap-1.5">
                                     <i class="fa-solid fa-feather text-cyan-400"></i>
                                     <span>লেখালেখি, আবৃত্তি ও গান</span>
                                 </span>
                             </div>
 
-                            <!-- Action Buttons -->
                             <div class="flex flex-wrap items-center gap-3 pt-2">
                                 <button onclick="openDiaryModal()" class="px-5 py-3 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-sm shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
                                     <i class="fa-solid fa-pen-nib"></i>
@@ -335,19 +319,18 @@
                                 </button>
                             </div>
 
-                            <!-- Portfolio Experience Metrics Row -->
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-2 border-t border-cyan-500/15">
                                 <div>
                                     <div class="text-xl sm:text-2xl font-bold cyan-glow-text">৭+ বছর</div>
                                     <div class="text-xs text-slate-400">অভিজ্ঞতা</div>
                                 </div>
                                 <div>
-                                    <div class="text-xl sm:text-2xl font-bold cyan-glow-text">৭৮+ জন</div>
+                                    <div class="text-xl sm:text-2xl font-bold cyan-glow-text">৭৮ জন</div>
                                     <div class="text-xs text-slate-400">কর্মী তত্ত্বাবধান</div>
                                 </div>
                                 <div>
                                     <div class="text-xl sm:text-2xl font-bold cyan-glow-text">২৪টি</div>
-                                    <div class="text-xs text-slate-400">লোকেশন পরিচালনা</div>
+                                    <div class="text-xs text-slate-400">কন্ট্রোল রুম</div>
                                 </div>
                                 <div>
                                     <div class="text-xl sm:text-2xl font-bold cyan-glow-text">৪,০০০+</div>
@@ -356,11 +339,10 @@
                             </div>
                         </div>
 
-                        <!-- Right Neon Circular Profile Frame & Personal Vault Stats -->
                         <div class="w-full lg:w-[37%] flex flex-col items-center justify-center gap-5">
                             <div class="relative">
                                 <div class="w-52 h-52 sm:w-64 sm:h-64 neon-circle-frame">
-                                    <img id="profile-photo-display" src="https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন" alt="আহাদ আলী লেলিন"
+                                    <img id="profile-photo-desktop" src="https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন" alt="আহাদ আলী লেলিন"
                                         onerror="this.src='https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন'"
                                         class="w-full h-full object-cover rounded-full bg-[#041218]">
                                 </div>
@@ -370,7 +352,6 @@
                                 </button>
                             </div>
 
-                            <!-- Personal Vault Live Counts -->
                             <div class="grid grid-cols-3 gap-2.5 w-full max-w-xs">
                                 <div onclick="switchTab('diary')" class="cursor-pointer bg-[#04141c]/85 hover:bg-cyan-500/15 border border-cyan-500/20 rounded-2xl p-3 text-center transition card-hover">
                                     <div id="stat-diary-count" class="text-lg font-bold text-cyan-300">০</div>
@@ -389,7 +370,6 @@
                     </div>
                 </div>
 
-                <!-- Recent Diary Preview -->
                 <div class="glass-card rounded-3xl p-5 sm:p-6">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="font-bold text-white flex items-center gap-2">
@@ -397,14 +377,14 @@
                             <span>সাম্প্রতিক দিনলিপি</span>
                         </h3>
                         <button onclick="switchTab('diary')" class="text-xs sm:text-sm font-semibold text-cyan-300 hover:underline">
-                            সব দিনলিপি দেখুন &rarr;
+                            সব দিনলিপি দেখুন →
                         </button>
                     </div>
                     <div id="home-recent-diary" class="space-y-3"></div>
                 </div>
             </section>
 
-            <!-- ==================== TAB 2: অনুভূতির পাতা (DAILY DIARY) ==================== -->
+            <!-- ==================== TAB 2: অনুভূতির পাতা ==================== -->
             <section id="tab-diary" class="tab-content hidden fade-up space-y-5">
                 <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 rounded-3xl">
                     <div>
@@ -436,7 +416,7 @@
                 <div id="diary-list" class="space-y-4"></div>
             </section>
 
-            <!-- ==================== TAB 3: পরিবার ও আত্মীয়স্বজন (FAMILY) ==================== -->
+            <!-- ==================== TAB 3: পরিবার ও আত্মীয়স্বজন ==================== -->
             <section id="tab-family" class="tab-content hidden fade-up space-y-5">
                 <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 rounded-3xl">
                     <div>
@@ -444,7 +424,7 @@
                             <i class="fa-solid fa-people-roof text-cyan-400"></i>
                             <span>পরিবার ও আত্মীয়স্বজন</span>
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">প্রিয়জনদের ছবি, সম্পর্ক, ফোন নম্বর ও সোশ্যাল মিডিয়া তথ্য</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">প্রিয়জনদের সম্পর্ক, ফোন নম্বর ও সোশ্যাল মিডিয়া তথ্য</p>
                     </div>
                     <button onclick="openPersonModal('family')" class="w-full sm:w-auto px-5 py-3 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.98] text-slate-950 font-bold rounded-2xl shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-user-plus"></i>
@@ -461,7 +441,7 @@
                 <div id="family-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </section>
 
-            <!-- ==================== TAB 4: বন্ধু ও পরিচিতজন (FRIENDS & ACQUAINTANCES) ==================== -->
+            <!-- ==================== TAB 4: বন্ধু ও পরিচিতজন ==================== -->
             <section id="tab-friends" class="tab-content hidden fade-up space-y-5">
                 <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 rounded-3xl">
                     <div>
@@ -469,7 +449,7 @@
                             <i class="fa-solid fa-user-group text-cyan-400"></i>
                             <span>বন্ধু ও পরিচিতজন</span>
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">কার্ডে ক্লিক করলে বিস্তারিত পরিচয়, কল, WhatsApp ও সোশ্যাল লিংক পাবেন</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">পরিচিতজনদের ফোন, নোট ও সোশ্যাল লিংক সংরক্ষণ</p>
                     </div>
                     <button onclick="openPersonModal('friends')" class="w-full sm:w-auto px-5 py-3 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.98] text-slate-950 font-bold rounded-2xl shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-user-plus"></i>
@@ -519,1540 +499,683 @@
         </nav>
     </div>
 
-    <!-- ==================== MODAL 1: EDIT PROFILE ==================== -->
-    <div id="modal-profile" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-card bg-[#06151d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl fade-up">
-            <div class="sticky top-0 bg-[#06151d]/95 px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between z-10">
-                <h3 class="font-bold text-lg text-white">পরিচয় ও ছবি আপডেট করুন</h3>
-                <button onclick="closeModal('modal-profile')" class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-200 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form id="profile-form" class="p-6 space-y-4">
-                <div class="flex flex-col items-center">
-                    <div class="relative">
-                        <div class="w-24 h-24 neon-circle-frame">
-                            <img id="edit-profile-preview" src="https://placehold.co/240x240/062633/22d3ee?text=ছবি" class="w-full h-full rounded-full object-cover bg-[#041218]">
-                        </div>
-                        <label for="profile-image-input" class="absolute -bottom-1 -right-1 bg-cyan-400 text-slate-950 px-2.5 py-1 rounded-xl text-xs font-bold shadow cursor-pointer hover:bg-cyan-300">
-                            <i class="fa-solid fa-camera mr-1"></i>ছবি
-                        </label>
-                        <input type="file" id="profile-image-input" accept="image/*" class="hidden" onchange="previewImage(this, 'edit-profile-preview')">
-                    </div>
-                </div>
+    <!-- ==================== MODALS ==================== -->
 
+    <!-- Profile Edit Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">পরিচয় ও ছবি আপডেট</h3>
+                <button onclick="closeModal('profile-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="profile-form" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">পূর্ণ নাম *</label>
+                    <label class="block text-xs text-cyan-200 mb-1">নাম</label>
                     <input type="text" id="edit-profile-name" required class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">সংক্ষিপ্ত পরিচয় / পদবী</label>
+                    <label class="block text-xs text-cyan-200 mb-1">ট্যাগলাইন</label>
                     <input type="text" id="edit-profile-tagline" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">আমার সম্পর্কে বিস্তারিত</label>
-                    <textarea id="edit-profile-bio" rows="5" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm leading-relaxed"></textarea>
+                    <label class="block text-xs text-cyan-200 mb-1">ছবির URL (বা নিচ থেকে ফাইল নির্বাচন করুন)</label>
+                    <input type="url" id="edit-profile-photo-url" placeholder="https://..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    <input type="file" id="edit-profile-photo-file" accept="image/*" class="mt-2 text-xs text-slate-300">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">কর্মস্থল ও ভূমিকা</label>
-                        <input type="text" id="edit-profile-work" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">শিক্ষাগত যোগ্যতা</label>
-                        <input type="text" id="edit-profile-edu" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                    </div>
+                <div>
+                    <label class="block text-xs text-cyan-200 mb-1">সংক্ষিপ্ত পরিচিতি</label>
+                    <textarea id="edit-profile-bio" rows="4" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">টাইপিং দক্ষতা</label>
-                        <input type="text" id="edit-profile-typing" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">সৃজনশীল আগ্রহ ও শখ</label>
-                        <input type="text" id="edit-profile-arts" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                    </div>
-                </div>
-
-                <div class="pt-2 flex gap-2">
-                    <button type="button" onclick="closeModal('modal-profile')" class="flex-1 py-3 bg-slate-800/90 text-slate-300 font-semibold rounded-xl text-sm">বাতিল</button>
-                    <button type="submit" id="save-profile-btn" class="flex-1 py-3 bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm shadow">সংরক্ষণ করুন</button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-300 hover:bg-white/10">বাতিল</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-cyan-400 text-slate-950 hover:bg-cyan-300">সংরক্ষণ</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL 2: ADD / EDIT DIARY ==================== -->
-    <div id="modal-diary" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-card bg-[#06151d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl fade-up">
-            <div class="sticky top-0 bg-[#06151d]/95 px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between z-10">
-                <h3 id="diary-modal-title" class="font-bold text-lg text-white">নতুন দিনলিপি লিখুন</h3>
-                <button onclick="closeModal('modal-diary')" class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-200 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- Diary Modal -->
+    <div id="diary-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="diary-modal-title" class="text-lg font-bold text-white">নতুন দিনলিপি</h3>
+                <button onclick="closeModal('diary-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <form id="diary-form" class="p-6 space-y-4">
-                <input type="hidden" id="diary-edit-id">
-                <div class="grid grid-cols-2 gap-3">
+            <form id="diary-form" class="space-y-3">
+                <input type="hidden" id="diary-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">তারিখ *</label>
+                        <label class="block text-xs text-cyan-200 mb-1">তারিখ</label>
                         <input type="date" id="diary-date" required class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">আজকের অনুভূতি</label>
+                        <label class="block text-xs text-cyan-200 mb-1">অনুভূতি / মুড</label>
                         <select id="diary-mood" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                            <option value="😊 আনন্দিত">😊 আনন্দিত</option>
-                            <option value="😌 শান্ত ও তৃপ্ত">😌 শান্ত ও তৃপ্ত</option>
-                            <option value="✍️ কাব্যিক ও ভাবুক">✍️ কাব্যিক ও ভাবুক</option>
-                            <option value="💼 কর্মব্যস্ত দিন">💼 কর্মব্যস্ত দিন</option>
-                            <option value="😔 বিষণ্ণ">😔 বিষণ্ণ</option>
-                            <option value="🥳 বিশেষ স্মরণীয় দিন">🥳 বিশেষ স্মরণীয় দিন</option>
+                            <option value="প্রশান্ত">প্রশান্ত</option>
+                            <option value="ভাবুক">ভাবুক</option>
+                            <option value="আনন্দিত">আনন্দিত</option>
+                            <option value="ক্লান্ত">ক্লান্ত</option>
                         </select>
                     </div>
                 </div>
-
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">শিরোনাম *</label>
-                    <input type="text" id="diary-title" required placeholder="আজকের দিনলিপির শিরোনাম..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    <label class="block text-xs text-cyan-200 mb-1">শিরোনাম</label>
+                    <input type="text" id="diary-title" required placeholder="আজকের শিরোনাম..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                 </div>
-
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">বিস্তারিত দিনলিপি *</label>
-                    <textarea id="diary-content" rows="5" required placeholder="আজকের ঘটনা, মনের কথা বা কবিতা লিখে রাখুন..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm leading-relaxed"></textarea>
+                    <label class="block text-xs text-cyan-200 mb-1">বিস্তারিত লেখা</label>
+                    <textarea id="diary-body" rows="5" required placeholder="আপনার অনুভূতি লিখুন..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
                 </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">ছবি যুক্ত করুন (ঐচ্ছিক)</label>
-                    <div class="flex items-center gap-3">
-                        <label for="diary-image-input" class="px-4 py-2.5 bg-cyan-950/90 hover:bg-cyan-900 text-cyan-200 border border-cyan-500/30 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-2">
-                            <i class="fa-solid fa-image text-cyan-400"></i>
-                            <span>ফোন থেকে ছবি বাছুন</span>
-                        </label>
-                        <input type="file" id="diary-image-input" accept="image/*" class="hidden" onchange="previewDiaryImage(this)">
-                        <button type="button" id="remove-diary-img-btn" onclick="clearDiaryImage()" class="hidden text-xs text-rose-400 hover:underline">ছবি মুছুন</button>
-                    </div>
-                    <img id="diary-image-preview" class="hidden mt-3 w-full max-h-52 object-cover rounded-2xl border border-cyan-500/20">
-                </div>
-
-                <div class="pt-2 flex gap-2">
-                    <button type="button" onclick="closeModal('modal-diary')" class="flex-1 py-3 bg-slate-800/90 text-slate-300 font-semibold rounded-xl text-sm">বাতিল</button>
-                    <button type="submit" id="save-diary-btn" class="flex-1 py-3 bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm shadow">দিনলিপি সেভ করুন</button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('diary-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-300 hover:bg-white/10">বাতিল</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-cyan-400 text-slate-950 hover:bg-cyan-300">সেভ করুন</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL 3: ADD / EDIT PERSON ==================== -->
-    <div id="modal-person" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-card bg-[#06151d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl fade-up">
-            <div class="sticky top-0 bg-[#06151d]/95 px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between z-10">
-                <h3 id="person-modal-title" class="font-bold text-lg text-white">নতুন তথ্য যোগ করুন</h3>
-                <button onclick="closeModal('modal-person')" class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-200 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- Person Modal -->
+    <div id="person-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 id="person-modal-title" class="text-lg font-bold text-white">নতুন তথ্য যোগ করুন</h3>
+                <button onclick="closeModal('person-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <form id="person-form" class="p-6 space-y-4">
-                <input type="hidden" id="person-edit-id">
-                <input type="hidden" id="person-group-type">
-
-                <div class="flex flex-col items-center">
-                    <div class="relative">
-                        <div class="w-24 h-24 neon-circle-frame">
-                            <img id="person-image-preview" src="https://placehold.co/220x220/062633/22d3ee?text=ছবি" class="w-full h-full rounded-full object-cover bg-[#041218]">
-                        </div>
-                        <label for="person-image-input" class="absolute -bottom-1 -right-1 bg-cyan-400 text-slate-950 px-2.5 py-1 rounded-xl text-xs font-bold shadow cursor-pointer hover:bg-cyan-300">
-                            <i class="fa-solid fa-camera mr-1"></i>ছবি
-                        </label>
-                        <input type="file" id="person-image-input" accept="image/*" class="hidden" onchange="previewImage(this, 'person-image-preview')">
-                    </div>
-                </div>
-
+            <form id="person-form" class="space-y-3">
+                <input type="hidden" id="person-id">
+                <input type="hidden" id="person-group">
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">নাম *</label>
-                    <input type="text" id="person-name" required placeholder="পূর্ণ নাম লিখুন" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    <label class="block text-xs text-cyan-200 mb-1">নাম</label>
+                    <input type="text" id="person-name" required class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                 </div>
-
-                <div id="person-relation-wrapper">
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">সম্পর্ক *</label>
-                    <input type="text" id="person-relation" placeholder="যেমন: আব্বা, আম্মা, ভাই, বোন, চাচা..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                </div>
-
-                <div id="person-category-wrapper" class="hidden grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">ধরন *</label>
-                        <select id="person-category" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                            <option value="বন্ধু">বন্ধু</option>
-                            <option value="সহকর্মী">সহকর্মী</option>
-                            <option value="পরিচিতজন">পরিচিতজন</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">ভূমিকা / পরিচয়</label>
-                        <input type="text" id="person-designation" placeholder="যেমন: ইউনাইটেড গ্রুপ / কলেজ বন্ধু" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
-                    </div>
-                </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">ফোন নম্বর</label>
-                        <input type="tel" id="person-phone" placeholder="017XXXXXXXX" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        <label class="block text-xs text-cyan-200 mb-1">সম্পর্ক / ক্যাটাগরি</label>
+                        <input type="text" id="person-relation" required placeholder="যেমন: বন্ধু, সহকর্মী, ভাই" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-cyan-100 mb-1">হোয়াটসঅ্যাপ (ঐচ্ছিক)</label>
-                        <input type="tel" id="person-whatsapp" placeholder="017XXXXXXXX" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        <label class="block text-xs text-cyan-200 mb-1">ফোন নম্বর</label>
+                        <input type="tel" id="person-phone" placeholder="01XXXXXXXXX" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                     </div>
                 </div>
-
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">সোশ্যাল মিডিয়া লিংক</label>
-                    <input type="url" id="person-social" placeholder="https://facebook.com/username" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    <label class="block text-xs text-cyan-200 mb-1">সোশ্যাল / ফেসবুক লিংক</label>
+                    <input type="url" id="person-social" placeholder="https://facebook.com/..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                 </div>
-
                 <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">ঠিকানা / কর্মস্থল</label>
-                    <input type="text" id="person-address" placeholder="বাসা বা অফিসের ঠিকানা" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    <label class="block text-xs text-cyan-200 mb-1">নোট</label>
+                    <textarea id="person-note" rows="3" class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
                 </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-cyan-100 mb-1">বিস্তারিত তথ্য / বিশেষ নোট</label>
-                    <textarea id="person-notes" rows="3" placeholder="বিস্তারিত তথ্য বা বিশেষ স্মৃতি লিখুন..." class="dark-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
-                </div>
-
-                <div class="pt-2 flex gap-2">
-                    <button type="button" onclick="closeModal('modal-person')" class="flex-1 py-3 bg-slate-800/90 text-slate-300 font-semibold rounded-xl text-sm">বাতিল</button>
-                    <button type="submit" id="save-person-btn" class="flex-1 py-3 bg-cyan-400 text-slate-950 font-bold rounded-xl text-sm shadow">সংরক্ষণ করুন</button>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('person-modal')" class="px-4 py-2 rounded-xl text-sm text-slate-300 hover:bg-white/10">বাতিল</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-cyan-400 text-slate-950 hover:bg-cyan-300">সেভ করুন</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL 4: PERSON DETAILS VIEW ==================== -->
-    <div id="modal-person-detail" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-card bg-[#06151d] w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto shadow-2xl fade-up">
-            <div class="relative h-24 bg-gradient-to-r from-cyan-950 via-[#072330] to-teal-950 border-b border-cyan-500/20">
-                <button onclick="closeModal('modal-person-detail')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 text-cyan-200 flex items-center justify-center hover:bg-black/70">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl w-full max-w-md p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">নিরাপত্তা ও ব্যাকআপ</h3>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <div class="px-6 pb-6 -mt-12 relative">
-                <div class="w-24 h-24 neon-circle-frame mx-auto">
-                    <img id="detail-photo" src="" class="w-full h-full rounded-full object-cover bg-[#041218]">
-                </div>
-
-                <div class="text-center mt-3">
-                    <span id="detail-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 mb-1">সম্পর্ক</span>
-                    <h3 id="detail-name" class="text-xl font-bold text-white">নাম</h3>
-                    <p id="detail-sub" class="text-sm text-cyan-200/80"></p>
-                </div>
-
-                <div id="detail-quick-actions" class="flex justify-center flex-wrap gap-2.5 mt-4"></div>
-
-                <div class="mt-5 space-y-2.5 text-sm bg-[#041118]/85 p-4 rounded-2xl border border-cyan-500/15">
-                    <div id="detail-phone-row" class="flex items-center justify-between py-1 border-b border-cyan-500/10">
-                        <span class="text-slate-400"><i class="fa-solid fa-phone mr-2 text-cyan-400"></i>ফোন:</span>
-                        <a id="detail-phone" href="#" class="font-semibold text-cyan-300 hover:underline"></a>
-                    </div>
-                    <div id="detail-address-row" class="flex items-start justify-between py-1 border-b border-cyan-500/10 gap-4">
-                        <span class="text-slate-400 shrink-0"><i class="fa-solid fa-location-dot mr-2 text-cyan-400"></i>ঠিকানা:</span>
-                        <span id="detail-address" class="font-medium text-slate-200 text-right"></span>
-                    </div>
-                    <div id="detail-social-row" class="flex items-center justify-between py-1 border-b border-cyan-500/10">
-                        <span class="text-slate-400"><i class="fa-solid fa-globe mr-2 text-cyan-400"></i>সোশ্যাল মিডিয়া:</span>
-                        <a id="detail-social" href="#" target="_blank" rel="noopener" class="font-semibold text-cyan-300 hover:underline truncate max-w-[180px]">প্রোফাইল দেখুন</a>
-                    </div>
-                    <div class="pt-1">
-                        <span class="text-slate-400 block mb-1.5"><i class="fa-regular fa-note-sticky mr-2 text-cyan-400"></i>বিস্তারিত তথ্য ও স্মৃতি:</span>
-                        <p id="detail-notes" class="text-slate-300 bg-[#061822] p-3 rounded-xl border border-cyan-500/15 whitespace-pre-line text-xs sm:text-sm leading-relaxed"></p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs text-cyan-200 mb-1">নতুন অ্যাডমিন পাসওয়ার্ড</label>
+                    <div class="flex gap-2">
+                        <input type="password" id="new-admin-password" placeholder="নতুন পাসওয়ার্ড" class="dark-input flex-1 px-3.5 py-2 rounded-xl text-sm">
+                        <button onclick="updateAdminPassword()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 hover:bg-cyan-300">আপডেট</button>
                     </div>
                 </div>
-
-                <div class="mt-5 flex gap-2.5">
-                    <button id="detail-edit-btn" class="flex-1 py-2.5 bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 font-semibold rounded-xl text-sm transition flex items-center justify-center gap-1.5 border border-cyan-400/35">
-                        <i class="fa-solid fa-pen text-cyan-300"></i> এডিট করুন
+                <div class="pt-3 border-t border-cyan-500/15 flex flex-wrap gap-2">
+                    <button onclick="exportData()" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 hover:bg-cyan-500/25">
+                        <i class="fa-solid fa-download mr-1"></i>JSON ব্যাকআপ
                     </button>
-                    <button id="detail-delete-btn" class="px-4 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-semibold rounded-xl text-sm transition flex items-center justify-center gap-1.5 border border-rose-500/25">
-                        <i class="fa-solid fa-trash-can"></i> মুছুন
-                    </button>
+                    <label class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-teal-500/15 text-teal-200 border border-teal-400/30 hover:bg-teal-500/25 text-center cursor-pointer">
+                        <i class="fa-solid fa-upload mr-1"></i>রিস্টোর
+                        <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                    </label>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL 5: SETTINGS, PASSWORD & FIREBASE ==================== -->
-    <div id="modal-firebase" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-card bg-[#06151d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl fade-up">
-            <div class="sticky top-0 bg-[#06151d]/95 px-6 py-4 border-b border-cyan-500/20 flex items-center justify-between z-10">
-                <h3 class="font-bold text-lg text-white flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-cyan-400"></i>
-                    <span>সেটিংস, পাসওয়ার্ড ও Firebase</span>
-                </h3>
-                <button onclick="closeModal('modal-firebase')" class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-200 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-5 text-sm">
-                <div class="p-4 bg-[#041118]/85 rounded-2xl border border-cyan-500/15 space-y-2.5">
-                    <h4 class="font-bold text-cyan-200 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-key text-cyan-400"></i>
-                        <span>অ্যাডমিন পাসওয়ার্ড পরিবর্তন</span>
-                    </h4>
-                    <div class="flex gap-2">
-                        <input type="text" id="new-local-pin" placeholder="নতুন পাসওয়ার্ড লিখুন" class="dark-input flex-1 px-3 py-2 rounded-xl text-xs">
-                        <button type="button" onclick="updateLocalPin()" class="px-4 py-2 bg-cyan-400 text-slate-950 font-bold rounded-xl text-xs hover:bg-cyan-300">আপডেট</button>
-                    </div>
-                </div>
-
-                <div class="space-y-2">
-                    <div class="p-3 bg-cyan-500/10 border border-cyan-400/25 rounded-xl text-cyan-100 text-xs leading-relaxed">
-                        <strong>Firestore ক্লাউড সিঙ্ক:</strong> আপনার প্রজেক্ট (<code class="text-cyan-300">my-personal-diary-bae5e</code>) আগে থেকেই যুক্ত আছে। Storage বিলিং ছাড়াই কম্প্রেসড ছবি ও ডেটা Firestore-এ সেভ হবে। চাইলে কাস্টম Config পেস্ট করতে পারেন।
-                    </div>
-                    <label class="block text-xs font-bold text-cyan-100">Firebase Config:</label>
-                    <textarea id="firebase-config-input" rows="5" class="w-full p-3 bg-[#030d12] text-cyan-300 font-mono text-xs rounded-2xl border border-cyan-500/20 focus:outline-none focus:border-cyan-400"></textarea>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="resetFirebaseConfig()" class="px-3.5 py-2.5 bg-rose-500/15 text-rose-300 border border-rose-500/25 font-semibold rounded-xl text-xs">ডিফল্ট রিসেট</button>
-                        <button type="button" onclick="saveFirebaseConfig()" class="flex-1 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold rounded-xl text-xs shadow">Firebase কানেক্ট করুন</button>
-                    </div>
-                </div>
-
-                <div class="p-4 bg-[#041118]/85 rounded-2xl border border-cyan-500/15 space-y-2.5">
-                    <h4 class="font-bold text-cyan-200 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-database text-cyan-400"></i>
-                        <span>ডেটা ব্যাকআপ ও রিস্টোর (JSON)</span>
-                    </h4>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="exportBackupJson()" class="flex-1 py-2.5 bg-cyan-950/90 hover:bg-cyan-900 text-cyan-100 rounded-xl text-xs font-semibold border border-cyan-500/25 flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-download text-cyan-400"></i> ব্যাকআপ ডাউনলোড
-                        </button>
-                        <label class="flex-1 py-2.5 bg-cyan-950/90 hover:bg-cyan-900 text-cyan-100 rounded-xl text-xs font-semibold border border-cyan-500/25 flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-upload text-teal-300"></i> ব্যাকআপ রিস্টোর
-                            <input type="file" accept=".json" class="hidden" onchange="importBackupJson(this)">
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL 6: CONFIRM DELETE ==================== -->
-    <div id="modal-confirm" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card bg-[#06151d] w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center fade-up">
-            <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center justify-center mx-auto mb-3">
-                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-            </div>
-            <h4 class="font-bold text-lg text-white">আপনি কি নিশ্চিত?</h4>
-            <p id="confirm-message" class="text-sm text-slate-400 mt-1">এই তথ্যটি স্থায়ীভাবে মুছে ফেলা হবে।</p>
-            <div class="flex gap-2.5 mt-5">
-                <button onclick="closeModal('modal-confirm')" class="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl text-sm">না, থাকুক</button>
-                <button id="confirm-yes-btn" class="flex-1 py-2.5 bg-rose-600 text-white font-semibold rounded-xl text-sm shadow">হ্যাঁ, মুছুন</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== CONSTELLATION BACKGROUND SCRIPT ==================== -->
     <script>
-        (function initConstellationCanvas() {
-            const canvas = document.getElementById('constellation-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width = 0, height = 0;
-            let particles = [];
-            const pointer = { x: null, y: null, active: false };
+        const STORAGE_KEY = 'lelin_personal_vault_v2';
+        const DEFAULT_PHOTO = 'https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন';
 
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                createParticles();
-            }
-
-            function createParticles() {
-                const count = Math.min(72, Math.max(28, Math.floor((width * height) / 21000)));
-                particles = [];
-                for (let i = 0; i < count; i++) {
-                    const isBright = i % 5 === 0;
-                    particles.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        vx: (Math.random() - 0.5) * 0.42,
-                        vy: (Math.random() - 0.5) * 0.42,
-                        r: isBright ? 2.2 + Math.random() * 1.4 : 1.1 + Math.random() * 1.1,
-                        alpha: isBright ? 0.78 : 0.35 + Math.random() * 0.3,
-                        glow: isBright
-                    });
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-                const maxDist = Math.min(155, Math.max(105, width * 0.12));
-
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    if (pointer.active && pointer.x !== null && pointer.y !== null) {
-                        const dx = pointer.x - p.x;
-                        const dy = pointer.y - p.y;
-                        const dist = Math.hypot(dx, dy);
-                        if (dist < 160 && dist > 1) {
-                            p.x += (dx / dist) * 0.35;
-                            p.y += (dy / dist) * 0.35;
-                        }
-                    }
-
-                    if (p.x < -10) p.x = width + 10;
-                    if (p.x > width + 10) p.x = -10;
-                    if (p.y < -10) p.y = height + 10;
-                    if (p.y > height + 10) p.y = -10;
-
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const q = particles[j];
-                        const dist = Math.hypot(p.x - q.x, p.y - q.y);
-                        if (dist < maxDist) {
-                            const opacity = (1 - dist / maxDist) * 0.22;
-                            ctx.beginPath();
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(q.x, q.y);
-                            ctx.strokeStyle = `rgba(34, 211, 238, ${opacity.toFixed(3)})`;
-                            ctx.lineWidth = 0.8;
-                            ctx.stroke();
-                        }
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(34, 211, 238, ${p.alpha})`;
-                    if (p.glow) {
-                        ctx.shadowColor = 'rgba(34, 211, 238, 0.85)';
-                        ctx.shadowBlur = 10;
-                    } else {
-                        ctx.shadowBlur = 0;
-                    }
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                }
-
-                requestAnimationFrame(draw);
-            }
-
-            window.addEventListener('resize', resize);
-            window.addEventListener('mousemove', (e) => {
-                pointer.x = e.clientX;
-                pointer.y = e.clientY;
-                pointer.active = true;
-            }, { passive: true });
-            window.addEventListener('touchmove', (e) => {
-                if (e.touches && e.touches[0]) {
-                    pointer.x = e.touches[0].clientX;
-                    pointer.y = e.touches[0].clientY;
-                    pointer.active = true;
-                }
-            }, { passive: true });
-            window.addEventListener('mouseleave', () => { pointer.active = false; });
-
-            resize();
-            draw();
-        })();
-    </script>
-
-    <!-- ==================== FIREBASE FIRESTORE & VAULT APPLICATION SCRIPT ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-        // Pre-configured Firebase Project (Firestore without requiring Blaze Storage)
-        const DEFAULT_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyBPKAYztjx7bg2VW29FkCFRQ3QEoARCs7w",
-            authDomain: "my-personal-diary-bae5e.firebaseapp.com",
-            projectId: "my-personal-diary-bae5e",
-            storageBucket: "my-personal-diary-bae5e.firebasestorage.app",
-            messagingSenderId: "228291619853",
-            appId: "1:228291619853:web:b53753b72e66e30f0cf944",
-            measurementId: "G-HDQFKE45B1"
-        };
-
-        let fbApp = null;
-        let db = null;
-        let isFirestoreReady = false;
-        const ADMIN_WORKSPACE_ID = "ahad_ali_lelin_vault";
-        let currentFriendCat = 'all';
-
-        let appData = {
+        const defaultState = {
+            auth: {
+                username: 'admin',
+                salt: 'lelin_vault_salt_v2',
+                // SHA-256('lelin_vault_salt_v2:laboni')
+                passwordHash: ''
+            },
             profile: {
-                name: "আহাদ আলী লেলিন",
-                tagline: "অপারেশনস ও অ্যাডমিনিস্ট্রেটিভ প্রফেশনাল | অর্থনীতিতে স্নাতকোত্তর",
-                bio: "আমি আহাদ আলী লেলিন। জয়পুরহাট সরকারি কলেজ থেকে অর্থনীতিতে স্নাতক (সম্মান) ও স্নাতকোত্তর সম্পন্ন করেছি। ইউনাইটেড গ্রুপের (UGSSL) কর্পোরেট হেড অফিসে সেন্ট্রাল কন্ট্রোল রুমে ভিডিও সার্ভাইলেন্স অপারেটর (VSO-OP) হিসেবে ৭+ বছরের অভিজ্ঞতায় ২৪টি লোকেশন, ৪,০০০+ সিসিটিভি ক্যামেরা এবং ৭৮+ জন কর্মীর কার্যক্রম তত্ত্বাবধান ও ডেটা ব্যবস্থাপনার কাজে যুক্ত রয়েছি।\n\nকর্মব্যস্ততার পাশাপাশি বাংলা সাহিত্য, লেখালেখি, আবৃত্তি ও গান আমার জীবনের অবিচ্ছেদ্য অংশ। এটি আমার একান্ত ব্যক্তিগত ভুবন—যেখানে জমা থাকে প্রতিদিনের দিনলিপি, প্রিয় পরিবার এবং কাছের মানুষদের তথ্য।",
-                work: "VSO (OP) - ইউনাইটেড গ্রুপ",
-                edu: "এমএসএস (অর্থনীতি), জয়পুরহাট সরকারি কলেজ",
-                typing: "টাইপিং: ৩০ WPM (EN) / ২৫ WPM (BN)",
-                arts: "লেখালেখি, আবৃত্তি ও গান",
-                photo: "https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন"
+                name: 'আহাদ আলী লেলিন',
+                tagline: 'অপারেশনস ও অ্যাডমিনিস্ট্রেটিভ প্রফেশনাল | অর্থনীতিতে স্নাতকোত্তর',
+                bio: 'সেন্ট্রাল কন্ট্রোল রুম অপারেশনস, টিম সুপারভিশন এবং ডিজিটাল কনটেন্ট নির্মাণে অভিজ্ঞ। অবসরে বাংলা কবিতা লেখা, আবৃত্তি ও গান গাইতে ভালোবাসি।',
+                photo: DEFAULT_PHOTO
             },
             diary: [
                 {
-                    id: "d1",
-                    date: new Date().toISOString().split('T')[0],
-                    mood: "✍️ কাব্যিক ও ভাবুক",
-                    title: "নতুন রূপে আমার একান্ত ব্যক্তিগত ভুবন",
-                    content: "আজ নিজের জন্য সাজানো ব্যক্তিগত ভুবনটি আরও সুন্দর করে গুছিয়ে নিলাম। প্রতিদিনের অনুভূতি, প্রিয়জনদের যোগাযোগ এবং স্মৃতিগুলো এখন সহজেই তারিখ অনুযায়ী সংরক্ষণ করতে পারব।",
-                    photo: ""
+                    id: 'd1',
+                    date: new Date().toISOString().slice(0, 10),
+                    mood: 'প্রশান্ত',
+                    title: 'নতুন ভুবনের সূচনা',
+                    body: 'ব্যক্তিগত দিনলিপি ও প্রয়োজনীয় যোগাযোগগুলো এক জায়গায় গুছিয়ে রাখা হলো।'
                 }
             ],
-            family: [
-                {
-                    id: "f1",
-                    name: "আব্বা",
-                    relation: "পিতা",
-                    phone: "",
-                    whatsapp: "",
-                    social: "",
-                    address: "জয়পুরহাট, বাংলাদেশ",
-                    notes: "জীবনের সবচেয়ে বড় অনুপ্রেরণা ও দিকনির্দেশনা।",
-                    photo: "https://placehold.co/220x220/072938/22d3ee?text=আব্বা"
-                },
-                {
-                    id: "f2",
-                    name: "আম্মা",
-                    relation: "মাতা",
-                    phone: "",
-                    whatsapp: "",
-                    social: "",
-                    address: "জয়পুরহাট, বাংলাদেশ",
-                    notes: "অসীম স্নেহ ও দোয়ার ছায়া।",
-                    photo: "https://placehold.co/220x220/06302d/5eead4?text=আম্মা"
-                }
-            ],
-            friends: [
-                {
-                    id: "fr1",
-                    name: "কন্ট্রোল রুম সহকর্মী দল",
-                    category: "সহকর্মী",
-                    designation: "ইউনাইটেড গ্রুপ (UGSSL)",
-                    phone: "",
-                    whatsapp: "",
-                    social: "",
-                    address: "ঢাকা, বাংলাদেশ",
-                    notes: "কর্মজীবনের গুরুত্বপূর্ণ সহকর্মী ও পরিচিতজনদের তথ্য এখানে সংরক্ষিত থাকবে।",
-                    photo: "https://placehold.co/220x220/083344/67e8f9?text=সহকর্মী"
-                }
+            people: [
+                { id: 'p1', group: 'family', name: 'তাজদিকা আক্তার লাবনী', relation: 'সহধর্মিণী', phone: '', social: '', note: 'অর্থনীতি অনার্স' },
+                { id: 'p2', group: 'friends', name: 'সোহান', relation: 'বন্ধু', phone: '', social: '', note: '' }
             ]
         };
 
-        // Load locally saved cache first so app never starts blank
-        function loadLocalCache() {
-            const savedLocalData = localStorage.getItem('lelin_vault_local_data');
-            if (savedLocalData) {
-                try {
-                    const parsed = JSON.parse(savedLocalData);
-                    appData = {
-                        ...appData,
-                        ...parsed,
-                        profile: { ...appData.profile, ...(parsed.profile || {}) },
-                        diary: Array.isArray(parsed.diary) ? parsed.diary : appData.diary,
-                        family: Array.isArray(parsed.family) ? parsed.family : appData.family,
-                        friends: Array.isArray(parsed.friends) ? parsed.friends : appData.friends
-                    };
-                } catch (e) {
-                    console.warn("Local cache parse fallback:", e);
-                }
-            }
-            if (appData.profile && appData.profile.photo) {
-                document.getElementById('login-avatar-preview').src = appData.profile.photo;
-            }
+        let state = cloneState(defaultState);
+        let friendFilterCat = 'all';
+
+        function cloneState(obj) {
+            return JSON.parse(JSON.stringify(obj));
         }
 
-        function saveLocalCache() {
+        function escapeHtml(value = '') {
+            return String(value)
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"')
+                .replace(/'/g, ''');
+        }
+
+        function sanitizeUrl(url = '') {
+            const trimmed = String(url).trim();
+            if (!trimmed) return '';
             try {
-                localStorage.setItem('lelin_vault_local_data', JSON.stringify(appData));
-                return true;
-            } catch (e) {
-                console.warn("LocalStorage quota warning:", e);
-                return false;
+                const parsed = new URL(trimmed);
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+            } catch {
+                return '';
             }
         }
 
-        function getActiveFirebaseConfig() {
-            const customStr = localStorage.getItem('lelin_vault_firebase_config');
-            if (customStr) {
-                try {
-                    const parsed = JSON.parse(customStr);
-                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-                } catch (e) {}
-            }
-            return DEFAULT_FIREBASE_CONFIG;
+        function sanitizeTel(phone = '') {
+            return String(phone).replace(/[^0-9+]/g, '');
         }
 
-        function initFirebaseFirestore() {
-            loadLocalCache();
-            const config = getActiveFirebaseConfig();
+        async function hashPassword(password, salt) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(`${salt}:${password}`);
+            const digest = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
 
+        function loadState() {
             try {
-                fbApp = initializeApp(config);
-                db = getFirestore(fbApp);
-                isFirestoreReady = true;
-
-                const badge = document.getElementById('firebase-status-badge');
-                if (badge) {
-                    badge.className = "inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-400/35";
-                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400"></span><span>Firestore ক্লাউড যুক্ত (${config.projectId})</span>`;
-                }
-                const headerLabel = document.getElementById('header-mode-label');
-                if (headerLabel) {
-                    headerLabel.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block"></span><span>Firestore ক্লাউড সক্রিয়</span>`;
-                }
-            } catch (err) {
-                console.error("Firebase initialization failed:", err);
-                isFirestoreReady = false;
-                const badge = document.getElementById('firebase-status-badge');
-                if (badge) {
-                    badge.className = "inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-400/35";
-                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>লোকাল মোড (ক্লাউড ইনিসিলিয়াইজ হয়নি)</span>`;
-                }
-            }
-
-            if (sessionStorage.getItem('lelin_vault_logged_in') === 'true') {
-                showApp();
-                renderAllUI();
-                if (isFirestoreReady) {
-                    loadAllFirebaseData(true);
-                }
-            } else {
-                showLogin();
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return cloneState(defaultState);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...cloneState(defaultState),
+                    ...parsed,
+                    auth: { ...defaultState.auth, ...(parsed.auth || {}) },
+                    profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+                    diary: Array.isArray(parsed.diary) ? parsed.diary : cloneState(defaultState.diary),
+                    people: Array.isArray(parsed.people) ? parsed.people : cloneState(defaultState.people)
+                };
+            } catch {
+                return cloneState(defaultState);
             }
         }
 
-        // Login Handler (Admin ID default: 'admin', Password default: 'laboni')
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {
+                showToast('স্টোরেজ সীমা পূর্ণ হয়েছে (ছবির সাইজ কমিয়ে চেষ্টা করুন)।', 'error');
+            }
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const color = type === 'error' ? 'border-rose-400/50 text-rose-200' : 'border-cyan-400/50 text-cyan-100';
+            el.className = `glass-card ${color} px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium shadow-xl fade-up`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('pwd-eye');
+            const isPwd = input.type === 'password';
+            input.type = isPwd ? 'text' : 'password';
+            icon.className = isPwd ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        }
+
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const username = document.getElementById('login-username').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-            const btn = document.getElementById('login-btn');
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+            const inputHash = await hashPassword(pass, state.auth.salt);
 
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>যাচাই করা হচ্ছে...</span>`;
-
-            try {
-                const validIds = ['admin', 'এডমিন', 'অ্যাডমিন'];
-                const savedPass = localStorage.getItem('lelin_vault_pin') || 'laboni';
-
-                if (!validIds.includes(username)) {
-                    throw new Error("সঠিক অ্যাডমিন আইডি (admin) দিন!");
-                }
-                if (password !== savedPass) {
-                    throw new Error("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
-                }
-
-                sessionStorage.setItem('lelin_vault_logged_in', 'true');
-                showApp();
-                renderAllUI();
-
-                if (isFirestoreReady) {
-                    await loadAllFirebaseData(false);
-                }
-                showToast("স্বাগতম আহাদ আলী লেলিন!", "success");
-            } catch (error) {
-                showToast(error.message || "লগইন ব্যর্থ হয়েছে!", "error");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-unlock-keyhole"></i><span>ভুবনে প্রবেশ করুন</span>`;
+            if (user === state.auth.username && inputHash === state.auth.passwordHash) {
+                sessionStorage.setItem('lelin_vault_unlocked', '1');
+                unlockApp();
+                showToast('স্বাগতম! ভুবনে প্রবেশ করেছেন।');
+            } else {
+                showToast('ভুল আইডি বা পাসওয়ার্ড।', 'error');
             }
         });
 
-        window.handleLogout = () => {
-            sessionStorage.removeItem('lelin_vault_logged_in');
-            showLogin();
-            showToast("ভুবন নিরাপদে লক করা হয়েছে।", "info");
-        };
-
-        window.fillDemoLogin = () => {
-            document.getElementById('login-username').value = "admin";
-            document.getElementById('login-password').value = localStorage.getItem('lelin_vault_pin') || "laboni";
-        };
-
-        window.togglePasswordVisibility = () => {
-            const input = document.getElementById('login-password');
-            const eye = document.getElementById('pwd-eye');
-            if (input.type === 'password') {
-                input.type = 'text';
-                eye.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                input.type = 'password';
-                eye.classList.replace('fa-eye-slash', 'fa-eye');
-            }
-        };
-
-        function showApp() {
+        function unlockApp() {
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('app-container').classList.remove('hidden');
+            renderAll();
             switchTab('home');
         }
 
-        function showLogin() {
+        function handleLogout() {
+            sessionStorage.removeItem('lelin_vault_unlocked');
             document.getElementById('app-container').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('login-password').value = '';
         }
 
-        function describeError(err, fallbackMsg) {
-            const code = err && err.code ? ` (${err.code})` : '';
-            const msg = err && err.message ? err.message : '';
-            if (msg.includes('permission') || msg.includes('PERMISSION_DENIED')) {
-                return `Firestore অনুমতি দেয়নি${code}। Firestore Rules-এ read/write চেক করুন।`;
-            }
-            if (msg.includes('offline') || msg.includes('network')) {
-                return `ইন্টারনেট বা নেটওয়ার্ক সংযোগে সমস্যা${code}। লোকাল ডেটা সেভ রাখা হয়েছে।`;
-            }
-            return `${fallbackMsg}${code}${msg ? ': ' + msg.slice(0, 90) : ''}`;
-        }
-
-        async function loadAllFirebaseData(silent = false) {
-            if (!isFirestoreReady || !db) return;
-            const uid = ADMIN_WORKSPACE_ID;
-
-            try {
-                const profSnap = await getDoc(doc(db, `users/${uid}/meta/profile`));
-                if (profSnap.exists()) {
-                    const cloudProf = profSnap.data();
-                    appData.profile = {
-                        ...appData.profile,
-                        ...cloudProf,
-                        photo: cloudProf.photo || appData.profile.photo
-                    };
-                }
-
-                const diarySnap = await getDocs(collection(db, `users/${uid}/diary`));
-                if (!diarySnap.empty) {
-                    appData.diary = diarySnap.docs.map(d => ({ id: d.id, ...d.data() }));
-                }
-
-                const famSnap = await getDocs(collection(db, `users/${uid}/family`));
-                if (!famSnap.empty) {
-                    appData.family = famSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-                }
-
-                const frSnap = await getDocs(collection(db, `users/${uid}/friends`));
-                if (!frSnap.empty) {
-                    appData.friends = frSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-                }
-
-                saveLocalCache();
-                renderAllUI();
-            } catch (err) {
-                console.error("Firestore load error:", err);
-                if (!silent) {
-                    showToast(describeError(err, "ক্লাউড থেকে লোড করা যায়নি"), "error");
-                }
-            }
-        }
-
-        /**
-         * Safely compresses uploaded images via HTML5 Canvas into compact Base64 data URLs
-         * so Firestore documents (1MB limit) and photos (60KB+) save reliably without Storage billing.
-         */
-        function compressImageToDataUrl(file, maxDim = 480, quality = 0.72) {
-            return new Promise((resolve, reject) => {
-                if (!file) {
-                    resolve("");
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onerror = () => reject(new Error("ছবি ফাইল পড়া যায়নি"));
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.onerror = () => {
-                        // Fallback to raw data URL if image decode fails
-                        resolve(typeof event.target.result === 'string' ? event.target.result : "");
-                    };
-                    img.onload = () => {
-                        try {
-                            const canvas = document.createElement('canvas');
-                            let width = img.width || maxDim;
-                            let height = img.height || maxDim;
-
-                            if (width > height && width > maxDim) {
-                                height = Math.max(1, Math.round((height * maxDim) / width));
-                                width = maxDim;
-                            } else if (height >= width && height > maxDim) {
-                                width = Math.max(1, Math.round((width * maxDim) / height));
-                                height = maxDim;
-                            }
-
-                            canvas.width = width;
-                            canvas.height = height;
-                            const ctx = canvas.getContext('2d');
-                            ctx.fillStyle = '#041218';
-                            ctx.fillRect(0, 0, width, height);
-                            ctx.drawImage(img, 0, 0, width, height);
-
-                            let dataUrl = canvas.toDataURL('image/jpeg', quality);
-
-                            // If still over ~320KB string length, compress further for Firestore safety
-                            if (dataUrl.length > 320000) {
-                                const smallerCanvas = document.createElement('canvas');
-                                const sMax = 320;
-                                let sw = width, sh = height;
-                                if (sw > sh && sw > sMax) {
-                                    sh = Math.max(1, Math.round((sh * sMax) / sw));
-                                    sw = sMax;
-                                } else if (sh >= sw && sh > sMax) {
-                                    sw = Math.max(1, Math.round((sw * sMax) / sh));
-                                    sh = sMax;
-                                }
-                                smallerCanvas.width = sw;
-                                smallerCanvas.height = sh;
-                                const sCtx = smallerCanvas.getContext('2d');
-                                sCtx.drawImage(img, 0, 0, sw, sh);
-                                dataUrl = smallerCanvas.toDataURL('image/jpeg', 0.65);
-                            }
-
-                            resolve(dataUrl);
-                        } catch (canvasErr) {
-                            resolve(typeof event.target.result === 'string' ? event.target.result : "");
-                        }
-                    };
-                    img.src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        window.previewImage = (input, previewId) => {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const imgEl = document.getElementById(previewId);
-                    if (imgEl && e.target.result) {
-                        imgEl.src = e.target.result;
-                    }
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        };
-
-        // ==================== PROFILE LOGIC ====================
-        window.openEditProfileModal = () => {
-            const p = appData.profile;
-            document.getElementById('edit-profile-name').value = p.name || '';
-            document.getElementById('edit-profile-tagline').value = p.tagline || '';
-            document.getElementById('edit-profile-bio').value = p.bio || '';
-            document.getElementById('edit-profile-work').value = p.work || '';
-            document.getElementById('edit-profile-edu').value = p.edu || '';
-            document.getElementById('edit-profile-typing').value = p.typing || '';
-            document.getElementById('edit-profile-arts').value = p.arts || '';
-            document.getElementById('edit-profile-preview').src = p.photo || 'https://placehold.co/240x240/062633/22d3ee?text=ছবি';
-            document.getElementById('profile-image-input').value = '';
-            openModal('modal-profile');
-        };
-
-        document.getElementById('profile-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('save-profile-btn');
-            btn.disabled = true;
-            btn.textContent = "সেভ হচ্ছে...";
-
-            try {
-                const fileInput = document.getElementById('profile-image-input');
-                const previewSrc = document.getElementById('edit-profile-preview').src;
-                let photoUrl = appData.profile.photo || previewSrc || 'https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন';
-
-                if (fileInput.files && fileInput.files[0]) {
-                    photoUrl = await compressImageToDataUrl(fileInput.files[0], 480, 0.72);
-                } else if (previewSrc && previewSrc.startsWith('data:image/')) {
-                    photoUrl = previewSrc;
-                }
-
-                const updatedProfile = {
-                    name: document.getElementById('edit-profile-name').value.trim() || "আহাদ আলী লেলিন",
-                    tagline: document.getElementById('edit-profile-tagline').value.trim(),
-                    bio: document.getElementById('edit-profile-bio').value.trim(),
-                    work: document.getElementById('edit-profile-work').value.trim(),
-                    edu: document.getElementById('edit-profile-edu').value.trim(),
-                    typing: document.getElementById('edit-profile-typing').value.trim(),
-                    arts: document.getElementById('edit-profile-arts').value.trim(),
-                    photo: photoUrl,
-                    updatedAt: Date.now()
-                };
-
-                // Always save locally first so data is never lost
-                appData.profile = updatedProfile;
-                saveLocalCache();
-                renderProfile();
-                closeModal('modal-profile');
-
-                if (isFirestoreReady && db) {
-                    try {
-                        await setDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/meta/profile`), updatedProfile);
-                        showToast("পরিচয় ও ছবি ক্লাউড ও ডিভাইসে সেভ হয়েছে!", "success");
-                    } catch (fsErr) {
-                        console.error("Profile Firestore error:", fsErr);
-                        showToast(describeError(fsErr, "ডিভাইসে সেভ হয়েছে, কিন্তু Firestore-এ সমস্যা"), "error");
-                    }
-                } else {
-                    showToast("পরিচয় ও ছবি সফলভাবে সেভ হয়েছে!", "success");
-                }
-            } catch (err) {
-                console.error("Profile save error:", err);
-                showToast(describeError(err, "পরিচয় সেভ করতে সমস্যা হয়েছে"), "error");
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "সংরক্ষণ করুন";
-            }
-        });
-
-        function renderProfile() {
-            const p = appData.profile;
-            document.getElementById('profile-name-display').textContent = p.name || 'আহাদ আলী লেলিন';
-            document.getElementById('profile-tagline-display').textContent = p.tagline || '';
-            document.getElementById('profile-bio-display').textContent = p.bio || '';
-            document.getElementById('chip-work').querySelector('span').textContent = p.work || 'VSO (OP) - ইউনাইটেড গ্রুপ';
-            document.getElementById('chip-edu').querySelector('span').textContent = p.edu || 'এমএসএস (অর্থনীতি)';
-            document.getElementById('chip-typing').querySelector('span').textContent = p.typing || 'টাইপিং: ৩০ WPM (EN) / ২৫ WPM (BN)';
-            document.getElementById('chip-arts').querySelector('span').textContent = p.arts || 'লেখালেখি, আবৃত্তি ও গান';
-
-            const imgSrc = p.photo || 'https://placehold.co/320x320/062633/22d3ee?text=আহাদ+আলী+লেলিন';
-            document.getElementById('profile-photo-display').src = imgSrc;
-            document.getElementById('login-avatar-preview').src = imgSrc;
-            updateStats();
-        }
-
-        // ==================== DIARY LOGIC ====================
-        window.openDiaryModal = (editId = null) => {
-            const form = document.getElementById('diary-form');
-            form.reset();
-            document.getElementById('diary-edit-id').value = editId || '';
-            document.getElementById('diary-image-preview').classList.add('hidden');
-            document.getElementById('remove-diary-img-btn').classList.add('hidden');
-
-            if (editId) {
-                const entry = appData.diary.find(d => d.id === editId);
-                if (entry) {
-                    document.getElementById('diary-modal-title').textContent = "দিনলিপি সম্পাদনা করুন";
-                    document.getElementById('diary-date').value = entry.date;
-                    document.getElementById('diary-mood').value = entry.mood;
-                    document.getElementById('diary-title').value = entry.title;
-                    document.getElementById('diary-content').value = entry.content;
-                    if (entry.photo) {
-                        const prev = document.getElementById('diary-image-preview');
-                        prev.src = entry.photo;
-                        prev.classList.remove('hidden');
-                        document.getElementById('remove-diary-img-btn').classList.remove('hidden');
-                    }
-                }
-            } else {
-                document.getElementById('diary-modal-title').textContent = "নতুন দিনলিপি লিখুন";
-                document.getElementById('diary-date').value = new Date().toISOString().split('T')[0];
-            }
-            openModal('modal-diary');
-        };
-
-        window.previewDiaryImage = (input) => {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const prev = document.getElementById('diary-image-preview');
-                    prev.src = e.target.result;
-                    prev.classList.remove('hidden');
-                    document.getElementById('remove-diary-img-btn').classList.remove('hidden');
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        };
-
-        window.clearDiaryImage = () => {
-            document.getElementById('diary-image-input').value = '';
-            const prev = document.getElementById('diary-image-preview');
-            prev.src = '';
-            prev.classList.add('hidden');
-            document.getElementById('remove-diary-img-btn').classList.add('hidden');
-        };
-
-        document.getElementById('diary-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('save-diary-btn');
-            btn.disabled = true;
-            btn.textContent = "সেভ হচ্ছে...";
-
-            try {
-                const editId = document.getElementById('diary-edit-id').value;
-                const fileInput = document.getElementById('diary-image-input');
-                const previewImg = document.getElementById('diary-image-preview');
-
-                let photoUrl = previewImg.classList.contains('hidden') ? '' : previewImg.src;
-                if (fileInput.files && fileInput.files[0]) {
-                    photoUrl = await compressImageToDataUrl(fileInput.files[0], 480, 0.72);
-                }
-
-                const entryObj = {
-                    date: document.getElementById('diary-date').value,
-                    mood: document.getElementById('diary-mood').value,
-                    title: document.getElementById('diary-title').value.trim(),
-                    content: document.getElementById('diary-content').value.trim(),
-                    photo: photoUrl,
-                    updatedAt: Date.now()
-                };
-
-                let savedId = editId || ('d_' + Date.now());
-
-                if (editId) {
-                    const idx = appData.diary.findIndex(d => d.id === editId);
-                    if (idx !== -1) appData.diary[idx] = { id: editId, ...entryObj };
-                } else {
-                    appData.diary.unshift({ id: savedId, ...entryObj });
-                }
-
-                saveLocalCache();
-                renderDiaryList();
-                updateStats();
-                closeModal('modal-diary');
-
-                if (isFirestoreReady && db) {
-                    try {
-                        if (editId && !editId.startsWith('d_')) {
-                            await updateDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/diary`, editId), entryObj);
-                        } else {
-                            const docRef = await addDoc(collection(db, `users/${ADMIN_WORKSPACE_ID}/diary`), entryObj);
-                            const idx = appData.diary.findIndex(d => d.id === savedId);
-                            if (idx !== -1) {
-                                appData.diary[idx].id = docRef.id;
-                                saveLocalCache();
-                                renderDiaryList();
-                            }
-                        }
-                        showToast("দিনলিপি ক্লাউড ও ডিভাইসে সেভ হয়েছে!", "success");
-                    } catch (fsErr) {
-                        console.error("Diary Firestore error:", fsErr);
-                        showToast(describeError(fsErr, "ডিভাইসে সেভ হয়েছে, কিন্তু Firestore-এ সমস্যা"), "error");
-                    }
-                } else {
-                    showToast(editId ? "দিনলিপি আপডেট হয়েছে!" : "নতুন দিনলিপি যুক্ত হয়েছে!", "success");
-                }
-            } catch (err) {
-                console.error("Diary save error:", err);
-                showToast(describeError(err, "দিনলিপি সেভ করতে সমস্যা হয়েছে"), "error");
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "দিনলিপি সেভ করুন";
-            }
-        });
-
-        window.deleteDiaryEntry = (id) => {
-            openConfirmModal("এই দিনলিপিটি স্থায়ীভাবে মুছে ফেলতে চান?", async () => {
-                appData.diary = appData.diary.filter(d => d.id !== id);
-                saveLocalCache();
-                renderDiaryList();
-                updateStats();
-
-                if (isFirestoreReady && db && !id.startsWith('d_')) {
-                    try {
-                        await deleteDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/diary`, id));
-                    } catch (e) {
-                        console.warn("Diary delete cloud warning:", e);
-                    }
-                }
-                showToast("দিনলিপি মুছে ফেলা হয়েছে।", "info");
-            });
-        };
-
-        window.clearDiaryFilter = () => {
-            document.getElementById('diary-search').value = '';
-            document.getElementById('diary-date-filter').value = '';
-            renderDiaryList();
-        };
-
-        function formatBanglaDate(dateStr) {
-            if (!dateStr) return '';
-            try {
-                const date = new Date(dateStr + 'T00:00:00');
-                return date.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
-            } catch {
-                return dateStr;
-            }
-        }
-
-        window.renderDiaryList = () => {
-            const listEl = document.getElementById('diary-list');
-            const homeRecentEl = document.getElementById('home-recent-diary');
-            const search = document.getElementById('diary-search').value.toLowerCase();
-            const dateFilter = document.getElementById('diary-date-filter').value;
-
-            document.getElementById('clear-diary-filter-btn').classList.toggle('hidden', !search && !dateFilter);
-
-            const sorted = [...appData.diary].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-            const filtered = sorted.filter(item => {
-                const matchText = ((item.title || '') + ' ' + (item.content || '')).toLowerCase().includes(search);
-                const matchDate = !dateFilter || item.date === dateFilter;
-                return matchText && matchDate;
-            });
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-slate-400">কোনো দিনলিপি পাওয়া যায়নি।</div>`;
-            } else {
-                listEl.innerHTML = filtered.map(item => `
-                    <article class="glass-card rounded-3xl p-5 sm:p-6 card-hover">
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2 text-xs mb-1.5">
-                                    <span class="bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 font-semibold px-2.5 py-1 rounded-lg">
-                                        <i class="fa-regular fa-calendar mr-1"></i>${formatBanglaDate(item.date)}
-                                    </span>
-                                    <span class="bg-[#04141c] text-teal-300 border border-teal-500/20 px-2.5 py-1 rounded-lg font-medium">${escapeHtml(item.mood || '')}</span>
-                                </div>
-                                <h3 class="text-lg sm:text-xl font-bold text-white mt-1">${escapeHtml(item.title)}</h3>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <button onclick="openDiaryModal('${item.id}')" title="এডিট" class="p-2 text-slate-400 hover:text-cyan-300 hover:bg-cyan-950/60 rounded-xl transition">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </button>
-                                <button onclick="deleteDiaryEntry('${item.id}')" title="মুছুন" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 rounded-xl transition">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </div>
-                        ${item.photo ? `<img src="${item.photo}" alt="স্মৃতি" class="w-full max-h-80 object-cover rounded-2xl mb-3.5 border border-cyan-500/20">` : ''}
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p>
-                    </article>
-                `).join('');
-            }
-
-            if (sorted.length === 0) {
-                homeRecentEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">এখনো কোনো দিনলিপি লেখা হয়নি।</p>`;
-            } else {
-                homeRecentEl.innerHTML = sorted.slice(0, 2).map(item => `
-                    <div onclick="switchTab('diary')" class="cursor-pointer p-4 rounded-2xl bg-[#041219]/80 hover:bg-[#071e29] border border-cyan-500/15 transition">
-                        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-                            <span class="text-cyan-300 font-medium">${formatBanglaDate(item.date)}</span>
-                            <span class="text-teal-300">${escapeHtml(item.mood || '')}</span>
-                        </div>
-                        <h4 class="font-bold text-white text-sm sm:text-base">${escapeHtml(item.title)}</h4>
-                        <p class="text-xs sm:text-sm text-slate-400 line-clamp-2 mt-1">${escapeHtml(item.content)}</p>
-                    </div>
-                `).join('');
-            }
-        };
-
-        // ==================== FAMILY & FRIENDS LOGIC ====================
-        window.openPersonModal = (groupType, editId = null) => {
-            const form = document.getElementById('person-form');
-            form.reset();
-            document.getElementById('person-group-type').value = groupType;
-            document.getElementById('person-edit-id').value = editId || '';
-            document.getElementById('person-image-input').value = '';
-
-            const isFamily = groupType === 'family';
-            document.getElementById('person-relation-wrapper').classList.toggle('hidden', !isFamily);
-            document.getElementById('person-category-wrapper').classList.toggle('hidden', isFamily);
-            document.getElementById('person-image-preview').src = isFamily
-                ? 'https://placehold.co/220x220/072938/22d3ee?text=সদস্য'
-                : 'https://placehold.co/220x220/083344/67e8f9?text=পরিচিত';
-
-            if (editId) {
-                const list = isFamily ? appData.family : appData.friends;
-                const p = list.find(x => x.id === editId);
-                if (p) {
-                    document.getElementById('person-modal-title').textContent = "তথ্য সম্পাদনা করুন";
-                    document.getElementById('person-name').value = p.name || '';
-                    document.getElementById('person-phone').value = p.phone || '';
-                    document.getElementById('person-whatsapp').value = p.whatsapp || '';
-                    document.getElementById('person-social').value = p.social || '';
-                    document.getElementById('person-address').value = p.address || '';
-                    document.getElementById('person-notes').value = p.notes || '';
-                    if (p.photo) document.getElementById('person-image-preview').src = p.photo;
-
-                    if (isFamily) {
-                        document.getElementById('person-relation').value = p.relation || '';
-                    } else {
-                        document.getElementById('person-category').value = p.category || 'বন্ধু';
-                        document.getElementById('person-designation').value = p.designation || '';
-                    }
-                }
-            } else {
-                document.getElementById('person-modal-title').textContent = isFamily ? "পরিবারের সদস্য যোগ করুন" : "বন্ধু / পরিচিতজন যোগ করুন";
-            }
-
-            openModal('modal-person');
-        };
-
-        document.getElementById('person-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('save-person-btn');
-            btn.disabled = true;
-            btn.textContent = "সেভ হচ্ছে...";
-
-            try {
-                const groupType = document.getElementById('person-group-type').value;
-                const editId = document.getElementById('person-edit-id').value;
-                const isFamily = groupType === 'family';
-                const list = isFamily ? appData.family : appData.friends;
-
-                const fileInput = document.getElementById('person-image-input');
-                let photoUrl = document.getElementById('person-image-preview').src;
-                if (fileInput.files && fileInput.files[0]) {
-                    photoUrl = await compressImageToDataUrl(fileInput.files[0], 360, 0.72);
-                }
-
-                const personObj = {
-                    name: document.getElementById('person-name').value.trim(),
-                    phone: document.getElementById('person-phone').value.trim(),
-                    whatsapp: document.getElementById('person-whatsapp').value.trim(),
-                    social: document.getElementById('person-social').value.trim(),
-                    address: document.getElementById('person-address').value.trim(),
-                    notes: document.getElementById('person-notes').value.trim(),
-                    photo: photoUrl,
-                    updatedAt: Date.now()
-                };
-
-                if (isFamily) {
-                    personObj.relation = document.getElementById('person-relation').value.trim() || 'আত্মীয়';
-                } else {
-                    personObj.category = document.getElementById('person-category').value;
-                    personObj.designation = document.getElementById('person-designation').value.trim();
-                }
-
-                let savedId = editId || ('p_' + Date.now());
-
-                if (editId) {
-                    const idx = list.findIndex(x => x.id === editId);
-                    if (idx !== -1) list[idx] = { id: editId, ...personObj };
-                } else {
-                    list.unshift({ id: savedId, ...personObj });
-                }
-
-                saveLocalCache();
-                renderPeopleList(groupType);
-                updateStats();
-                closeModal('modal-person');
-
-                if (isFirestoreReady && db) {
-                    try {
-                        if (editId && !editId.startsWith('p_') && !editId.startsWith('f_') && !editId.startsWith('fr_')) {
-                            await updateDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/${groupType}`, editId), personObj);
-                        } else {
-                            const docRef = await addDoc(collection(db, `users/${ADMIN_WORKSPACE_ID}/${groupType}`), personObj);
-                            const idx = list.findIndex(x => x.id === savedId);
-                            if (idx !== -1) {
-                                list[idx].id = docRef.id;
-                                saveLocalCache();
-                                renderPeopleList(groupType);
-                            }
-                        }
-                        showToast("তথ্য ক্লাউড ও ডিভাইসে সেভ হয়েছে!", "success");
-                    } catch (fsErr) {
-                        console.error("Person Firestore error:", fsErr);
-                        showToast(describeError(fsErr, "ডিভাইসে সেভ হয়েছে, কিন্তু Firestore-এ সমস্যা"), "error");
-                    }
-                } else {
-                    showToast("তথ্য সফলভাবে সংরক্ষিত হয়েছে!", "success");
-                }
-            } catch (err) {
-                console.error("Person save error:", err);
-                showToast(describeError(err, "সংরক্ষণ করতে সমস্যা হয়েছে"), "error");
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "সংরক্ষণ করুন";
-            }
-        });
-
-        window.setFriendCategory = (cat) => {
-            currentFriendCat = cat;
-            document.querySelectorAll('.friend-cat-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = "friend-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 whitespace-nowrap transition";
-                } else {
-                    btn.className = "friend-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#04141c] text-slate-300 border border-cyan-500/20 whitespace-nowrap transition";
-                }
-            });
-            renderPeopleList('friends');
-        };
-
-        window.renderPeopleList = (groupType) => {
-            const isFamily = groupType === 'family';
-            const gridEl = document.getElementById(isFamily ? 'family-grid' : 'friends-grid');
-            const search = document.getElementById(isFamily ? 'family-search' : 'friends-search').value.toLowerCase();
-            const list = isFamily ? appData.family : appData.friends;
-
-            const filtered = list.filter(p => {
-                const text = `${p.name || ''} ${p.relation || ''} ${p.designation || ''} ${p.phone || ''} ${p.address || ''}`.toLowerCase();
-                const matchSearch = text.includes(search);
-                const matchCat = isFamily || currentFriendCat === 'all' || p.category === currentFriendCat;
-                return matchSearch && matchCat;
-            });
-
-            if (filtered.length === 0) {
-                gridEl.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-slate-400">কোনো তথ্য পাওয়া যায়নি।</div>`;
-                return;
-            }
-
-            gridEl.innerHTML = filtered.map(p => {
-                const badgeText = isFamily ? (p.relation || 'আত্মীয়') : (p.category || 'পরিচিত');
-                const subText = isFamily ? (p.address || '') : (p.designation || p.address || '');
-
-                return `
-                    <div onclick="openPersonDetail('${groupType}', '${p.id}')" class="cursor-pointer glass-card rounded-3xl p-4 card-hover flex items-center gap-3.5 group">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 neon-circle-frame shrink-0">
-                            <img src="${p.photo || 'https://placehold.co/180x180/062633/22d3ee?text=ছবি'}" alt="${escapeHtml(p.name)}"
-                                onerror="this.src='https://placehold.co/180x180/062633/22d3ee?text=ছবি'"
-                                class="w-full h-full rounded-full object-cover bg-[#041218]">
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 mb-1">${escapeHtml(badgeText)}</span>
-                            <h3 class="font-bold text-white text-base truncate group-hover:text-cyan-300 transition">${escapeHtml(p.name)}</h3>
-                            <p class="text-xs text-slate-400 truncate">${escapeHtml(subText)}</p>
-                            ${p.phone ? `<div class="text-xs font-medium text-cyan-300 mt-1.5 flex items-center gap-1"><i class="fa-solid fa-phone text-[10px]"></i>${escapeHtml(p.phone)}</div>` : ''}
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-slate-500 text-xs group-hover:text-cyan-300 group-hover:translate-x-0.5 transition"></i>
-                    </div>
-                `;
-            }).join('');
-        };
-
-        window.openPersonDetail = (groupType, id) => {
-            const isFamily = groupType === 'family';
-            const list = isFamily ? appData.family : appData.friends;
-            const p = list.find(x => x.id === id);
-            if (!p) return;
-
-            document.getElementById('detail-photo').src = p.photo || 'https://placehold.co/220x220/062633/22d3ee?text=ছবি';
-            document.getElementById('detail-badge').textContent = isFamily ? (p.relation || 'আত্মীয়') : (p.category || 'পরিচিত');
-            document.getElementById('detail-name').textContent = p.name;
-            document.getElementById('detail-sub').textContent = isFamily ? '' : (p.designation || '');
-
-            let actionsHtml = '';
-            if (p.phone) {
-                actionsHtml += `<a href="tel:${p.phone}" class="px-4 py-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-phone"></i> কল করুন</a>`;
-            }
-            if (p.whatsapp) {
-                const cleanWa = p.whatsapp.replace(/[^0-9]/g, '');
-                const waNum = cleanWa.startsWith('0') ? '88' + cleanWa : cleanWa;
-                actionsHtml += `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener" class="px-4 py-2 bg-teal-500 hover:bg-teal-400 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp</a>`;
-            }
-            if (p.social) {
-                actionsHtml += `<a href="${p.social}" target="_blank" rel="noopener" class="px-4 py-2 bg-cyan-900/90 hover:bg-cyan-800 text-cyan-200 border border-cyan-400/30 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-arrow-up-right-from-square"></i> সোশ্যাল লিংক</a>`;
-            }
-            document.getElementById('detail-quick-actions').innerHTML = actionsHtml;
-
-            const phoneEl = document.getElementById('detail-phone');
-            phoneEl.textContent = p.phone || 'যুক্ত নেই';
-            phoneEl.href = p.phone ? `tel:${p.phone}` : '#';
-
-            document.getElementById('detail-address').textContent = p.address || 'যুক্ত নেই';
-
-            const socialRow = document.getElementById('detail-social-row');
-            const socialEl = document.getElementById('detail-social');
-            if (p.social) {
-                socialRow.classList.remove('hidden');
-                socialEl.href = p.social;
-                socialEl.textContent = p.social.replace(/^https?:\/\/(www\.)?/, '');
-            } else {
-                socialRow.classList.add('hidden');
-            }
-
-            document.getElementById('detail-notes').textContent = p.notes || 'কোনো বিশেষ নোট লেখা হয়নি।';
-
-            document.getElementById('detail-edit-btn').onclick = () => {
-                closeModal('modal-person-detail');
-                openPersonModal(groupType, id);
-            };
-            document.getElementById('detail-delete-btn').onclick = () => {
-                closeModal('modal-person-detail');
-                openConfirmModal(`"${p.name}"-এর তথ্য মুছে ফেলতে চান?`, async () => {
-                    if (isFamily) {
-                        appData.family = appData.family.filter(x => x.id !== id);
-                    } else {
-                        appData.friends = appData.friends.filter(x => x.id !== id);
-                    }
-                    saveLocalCache();
-                    renderPeopleList(groupType);
-                    updateStats();
-
-                    if (isFirestoreReady && db && !id.startsWith('p_') && !id.startsWith('f_') && !id.startsWith('fr_')) {
-                        try {
-                            await deleteDoc(doc(db, `users/${ADMIN_WORKSPACE_ID}/${groupType}`, id));
-                        } catch (e) {
-                            console.warn("Person delete cloud warning:", e);
-                        }
-                    }
-                    showToast("তথ্য মুছে ফেলা হয়েছে।", "info");
-                });
-            };
-
-            openModal('modal-person-detail');
-        };
-
-        // ==================== SETTINGS, PIN & BACKUP ====================
-        window.openFirebaseSetupModal = () => {
-            document.getElementById('firebase-config-input').value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
-            openModal('modal-firebase');
-        };
-
-        window.updateLocalPin = () => {
-            const newPin = document.getElementById('new-local-pin').value.trim();
-            if (newPin.length < 4) {
-                showToast("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।", "error");
-                return;
-            }
-            localStorage.setItem('lelin_vault_pin', newPin);
-            document.getElementById('new-local-pin').value = '';
-            showToast("নতুন অ্যাডমিন পাসওয়ার্ড সেভ হয়েছে!", "success");
-        };
-
-        window.saveFirebaseConfig = () => {
-            let raw = document.getElementById('firebase-config-input').value.trim();
-            if (!raw) {
-                showToast("অনুগ্রহ করে Firebase Config পেস্ট করুন।", "error");
-                return;
-            }
-            try {
-                const match = raw.match(/\{[\s\S]*\}/);
-                if (match) raw = match[0];
-                const jsonStr = raw.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
-                const parsed = JSON.parse(jsonStr);
-                if (!parsed.apiKey || !parsed.projectId) {
-                    throw new Error("apiKey এবং projectId থাকা আবশ্যক।");
-                }
-                localStorage.setItem('lelin_vault_firebase_config', JSON.stringify(parsed, null, 2));
-                showToast("Firebase কনফিগারেশন সেভ হয়েছে! রিলোড হচ্ছে...", "success");
-                setTimeout(() => location.reload(), 900);
-            } catch (e) {
-                showToast("সঠিক Firebase Config ফরম্যাট দিন!", "error");
-            }
-        };
-
-        window.resetFirebaseConfig = () => {
-            localStorage.removeItem('lelin_vault_firebase_config');
-            showToast("ডিফল্ট Firebase কনফিগারেশনে ফিরে যাওয়া হচ্ছে...", "info");
-            setTimeout(() => location.reload(), 800);
-        };
-
-        window.exportBackupJson = () => {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", `Ahad_Ali_Lelin_Vault_${new Date().toISOString().slice(0,10)}.json`);
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
-            showToast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে!", "success");
-        };
-
-        window.importBackupJson = (input) => {
-            if (!input.files || !input.files[0]) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (imported.profile && imported.diary) {
-                        appData = { ...appData, ...imported };
-                        saveLocalCache();
-                        renderAllUI();
-                        closeModal('modal-firebase');
-                        showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!", "success");
-                    } else {
-                        throw new Error("Invalid Backup");
-                    }
-                } catch {
-                    showToast("সঠিক ব্যাকআপ ফাইল নির্বাচন করুন।", "error");
-                }
-            };
-            reader.readAsText(input.files[0]);
-        };
-
-        // ==================== NAVIGATION & UI HELPERS ====================
-        window.switchTab = (tabName) => {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            const activeTab = document.getElementById(`tab-${tabName}`);
-            if (!activeTab) return;
-            activeTab.classList.remove('hidden');
-            activeTab.classList.remove('fade-up');
-            void activeTab.offsetWidth;
-            activeTab.classList.add('fade-up');
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = "nav-btn-desktop px-3.5 py-1.5 rounded-lg text-sm font-bold bg-cyan-400 text-slate-950 shadow transition";
-                } else {
-                    btn.className = "nav-btn-desktop px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-300 transition";
-                }
+                const active = btn.dataset.tab === tab;
+                btn.className = `nav-btn-desktop px-3.5 py-1.5 rounded-lg text-sm font-medium transition ${active ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-300 hover:text-white'}`;
             });
 
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = "nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl bg-cyan-400/15 text-cyan-300 font-bold transition";
-                } else {
-                    btn.className = "nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition";
+                const active = btn.dataset.tab === tab;
+                btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl transition ${active ? 'text-cyan-300 bg-cyan-500/15' : 'text-slate-400'}`;
+            });
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openEditProfileModal() {
+            document.getElementById('edit-profile-name').value = state.profile.name;
+            document.getElementById('edit-profile-tagline').value = state.profile.tagline;
+            document.getElementById('edit-profile-photo-url').value = state.profile.photo.startsWith('data:') ? '' : state.profile.photo;
+            document.getElementById('edit-profile-photo-file').value = '';
+            document.getElementById('edit-profile-bio').value = state.profile.bio;
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('profile-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const file = document.getElementById('edit-profile-photo-file').files[0];
+            const url = sanitizeUrl(document.getElementById('edit-profile-photo-url').value);
+
+            const finish = (photoSrc) => {
+                state.profile.name = document.getElementById('edit-profile-name').value.trim();
+                state.profile.tagline = document.getElementById('edit-profile-tagline').value.trim();
+                state.profile.bio = document.getElementById('edit-profile-bio').value.trim();
+                if (photoSrc) state.profile.photo = photoSrc;
+                saveState();
+                renderProfile();
+                closeModal('profile-modal');
+                showToast('পরিচয় আপডেট হয়েছে।');
+            };
+
+            if (file) {
+                if (file.size > 1.5 * 1024 * 1024) {
+                    return showToast('১.৫ MB-এর ছোট ছবি নির্বাচন করুন।', 'error');
                 }
+                const reader = new FileReader();
+                reader.onload = () => finish(reader.result);
+                reader.readAsDataURL(file);
+            } else {
+                finish(url || state.profile.photo);
+            }
+        });
+
+        function openDiaryModal(id = null) {
+            document.getElementById('diary-form').reset();
+            if (id) {
+                const item = state.diary.find(d => d.id === id);
+                if (!item) return;
+                document.getElementById('diary-modal-title').textContent = 'দিনলিপি সম্পাদনা';
+                document.getElementById('diary-id').value = item.id;
+                document.getElementById('diary-date').value = item.date;
+                document.getElementById('diary-mood').value = item.mood;
+                document.getElementById('diary-title').value = item.title;
+                document.getElementById('diary-body').value = item.body;
+            } else {
+                document.getElementById('diary-modal-title').textContent = 'নতুন দিনলিপি';
+                document.getElementById('diary-date').value = new Date().toISOString().slice(0, 10);
+            }
+            document.getElementById('diary-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('diary-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('diary-id').value;
+            const entry = {
+                id: id || 'd_' + Date.now(),
+                date: document.getElementById('diary-date').value,
+                mood: document.getElementById('diary-mood').value,
+                title: document.getElementById('diary-title').value.trim(),
+                body: document.getElementById('diary-body').value.trim()
+            };
+            if (id) {
+                state.diary = state.diary.map(d => d.id === id ? entry : d);
+            } else {
+                state.diary.unshift(entry);
+            }
+            saveState();
+            renderDiaryList();
+            renderStats();
+            closeModal('diary-modal');
+            showToast('দিনলিপি সংরক্ষিত হয়েছে।');
+        });
+
+        function deleteDiary(id) {
+            state.diary = state.diary.filter(d => d.id !== id);
+            saveState();
+            renderDiaryList();
+            renderStats();
+            showToast('দিনলিপি মুছে ফেলা হয়েছে।');
+        }
+
+        function clearDiaryFilter() {
+            document.getElementById('diary-search').value = '';
+            document.getElementById('diary-date-filter').value = '';
+            renderDiaryList();
+        }
+
+        function openPersonModal(group, id = null) {
+            document.getElementById('person-form').reset();
+            document.getElementById('person-group').value = group;
+            if (id) {
+                const p = state.people.find(item => item.id === id);
+                if (!p) return;
+                document.getElementById('person-modal-title').textContent = 'তথ্য সম্পাদনা';
+                document.getElementById('person-id').value = p.id;
+                document.getElementById('person-group').value = p.group;
+                document.getElementById('person-name').value = p.name;
+                document.getElementById('person-relation').value = p.relation;
+                document.getElementById('person-phone').value = p.phone || '';
+                document.getElementById('person-social').value = p.social || '';
+                document.getElementById('person-note').value = p.note || '';
+            } else {
+                document.getElementById('person-modal-title').textContent = group === 'family' ? 'পরিবারের সদস্য যোগ করুন' : 'পরিচিতজন যোগ করুন';
+            }
+            document.getElementById('person-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('person-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('person-id').value;
+            const group = document.getElementById('person-group').value;
+            const item = {
+                id: id || 'p_' + Date.now(),
+                group,
+                name: document.getElementById('person-name').value.trim(),
+                relation: document.getElementById('person-relation').value.trim(),
+                phone: document.getElementById('person-phone').value.trim(),
+                social: sanitizeUrl(document.getElementById('person-social').value),
+                note: document.getElementById('person-note').value.trim()
+            };
+            if (id) {
+                state.people = state.people.map(p => p.id === id ? item : p);
+            } else {
+                state.people.unshift(item);
+            }
+            saveState();
+            renderPeopleList(group);
+            renderStats();
+            closeModal('person-modal');
+            showToast('তথ্য সংরক্ষিত হয়েছে।');
+        });
+
+        function deletePerson(id, group) {
+            state.people = state.people.filter(p => p.id !== id);
+            saveState();
+            renderPeopleList(group);
+            renderStats();
+            showToast('তথ্য মুছে ফেলা হয়েছে।');
+        }
+
+        function setFriendCategory(cat) {
+            friendFilterCat = cat;
+            document.querySelectorAll('.friend-cat-btn').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = `friend-cat-btn px-3.5 py-2 rounded-xl text-xs whitespace-nowrap transition ${active ? 'font-bold bg-cyan-400 text-slate-950' : 'font-semibold bg-[#04141c] text-slate-300 border border-cyan-500/20'}`;
+            });
+            renderPeopleList('friends');
+        }
+
+        function openSettingsModal() {
+            document.getElementById('new-admin-password').value = '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        async function updateAdminPassword() {
+            const pwd = document.getElementById('new-admin-password').value.trim();
+            if (pwd.length < 4) return showToast('কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।', 'error');
+            const newSalt = 'vault_' + crypto.randomUUID().slice(0, 8);
+            state.auth.salt = newSalt;
+            state.auth.passwordHash = await hashPassword(pwd, newSalt);
+            saveState();
+            showToast('পাসওয়ার্ড আপডেট হয়েছে।');
+            closeModal('settings-modal');
+        }
+
+        function exportData() {
+            const safeExport = {
+                profile: state.profile,
+                diary: state.diary,
+                people: state.people,
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `lelin-vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const imported = JSON.parse(reader.result);
+                    if (imported.profile) state.profile = { ...state.profile, ...imported.profile };
+                    if (Array.isArray(imported.diary)) state.diary = imported.diary;
+                    if (Array.isArray(imported.people)) state.people = imported.people;
+                    saveState();
+                    renderAll();
+                    closeModal('settings-modal');
+                    showToast('ব্যাকআপ রিস্টোর হয়েছে।');
+                } catch {
+                    showToast('সঠিক JSON ফাইল নয়।', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function renderProfile() {
+            const photo = state.profile.photo || DEFAULT_PHOTO;
+            document.getElementById('profile-name-display').textContent = state.profile.name;
+            document.getElementById('profile-tagline-display').textContent = state.profile.tagline;
+            document.getElementById('profile-bio-display').textContent = state.profile.bio;
+            document.getElementById('profile-photo-desktop').src = photo;
+            document.getElementById('login-avatar-preview').src = photo;
+        }
+
+        function renderStats() {
+            const familyCount = state.people.filter(p => p.group === 'family').length;
+            const friendsCount = state.people.filter(p => p.group === 'friends').length;
+            document.getElementById('stat-diary-count').textContent = state.diary.length;
+            document.getElementById('stat-family-count').textContent = familyCount;
+            document.getElementById('stat-friends-count').textContent = friendsCount;
+        }
+
+        function renderDiaryList() {
+            const q = document.getElementById('diary-search').value.trim().toLowerCase();
+            const dateFilter = document.getElementById('diary-date-filter').value;
+            document.getElementById('clear-diary-filter-btn').classList.toggle('hidden', !q && !dateFilter);
+
+            const filtered = state.diary.filter(d => {
+                const matchText = !q || d.title.toLowerCase().includes(q) || d.body.toLowerCase().includes(q);
+                const matchDate = !dateFilter || d.date === dateFilter;
+                return matchText && matchDate;
             });
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
+            const list = document.getElementById('diary-list');
+            list.innerHTML = filtered.length ? filtered.map(d => `
+                <article class="glass-card rounded-2xl p-5 space-y-2 card-hover">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-xs text-cyan-300">
+                            <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(d.date)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/25">${escapeHtml(d.mood)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openDiaryModal('${escapeHtml(d.id)}')" class="text-slate-300 hover:text-cyan-300 text-sm"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteDiary('${escapeHtml(d.id)}')" class="text-slate-400 hover:text-rose-400 text-sm"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">${escapeHtml(d.title)}</h4>
+                    <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">${escapeHtml(d.body)}</p>
+                </article>
+            `).join('') : `<div class="glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">কোনো দিনলিপি পাওয়া যায়নি।</div>`;
 
-        function renderAllUI() {
+            const recent = document.getElementById('home-recent-diary');
+            recent.innerHTML = state.diary.slice(0, 2).map(d => `
+                <div class="p-4 rounded-2xl bg-[#04141c]/80 border border-cyan-500/15 flex items-start justify-between gap-3">
+                    <div>
+                        <div class="text-xs text-cyan-300">${escapeHtml(d.date)} • ${escapeHtml(d.mood)}</div>
+                        <div class="font-bold text-white mt-0.5">${escapeHtml(d.title)}</div>
+                        <p class="text-xs text-slate-300 line-clamp-2 mt-1">${escapeHtml(d.body)}</p>
+                    </div>
+                </div>
+            `).join('') || `<p class="text-xs text-slate-400">এখনো কোনো দিনলিপি লেখা হয়নি।</p>`;
+        }
+
+        function renderPeopleList(group) {
+            const inputId = group === 'family' ? 'family-search' : 'friends-search';
+            const gridId = group === 'family' ? 'family-grid' : 'friends-grid';
+            const q = document.getElementById(inputId).value.trim().toLowerCase();
+
+            const list = state.people.filter(p => {
+                if (p.group !== group) return false;
+                if (group === 'friends' && friendFilterCat !== 'all' && p.relation !== friendFilterCat) return false;
+                return !q || p.name.toLowerCase().includes(q) || p.relation.toLowerCase().includes(q) || (p.phone || '').includes(q);
+            });
+
+            document.getElementById(gridId).innerHTML = list.length ? list.map(p => {
+                const safePhone = sanitizeTel(p.phone);
+                const safeSocial = sanitizeUrl(p.social);
+                return `
+                <div class="glass-card rounded-2xl p-4 space-y-3 card-hover">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-white text-base">${escapeHtml(p.name)}</h4>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">${escapeHtml(p.relation)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openPersonModal('${escapeHtml(group)}', '${escapeHtml(p.id)}')" class="text-slate-300 hover:text-cyan-300 text-sm"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deletePerson('${escapeHtml(p.id)}', '${escapeHtml(group)}')" class="text-slate-400 hover:text-rose-400 text-sm"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                    ${p.note ? `<p class="text-xs text-slate-300">${escapeHtml(p.note)}</p>` : ''}
+                    <div class="flex items-center gap-2 pt-1 flex-wrap">
+                        ${safePhone ? `<a href="tel:${safePhone}" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-400/15 text-cyan-200 border border-cyan-400/30"><i class="fa-solid fa-phone mr-1"></i>${escapeHtml(p.phone)}</a>` : ''}
+                        ${safeSocial ? `<a href="${safeSocial}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-400/15 text-teal-200 border border-teal-400/30"><i class="fa-solid fa-link mr-1"></i>লিংক</a>` : ''}
+                    </div>
+                </div>
+            `;
+            }).join('') : `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">কোনো তথ্য পাওয়া যায়নি।</div>`;
+        }
+
+        function renderAll() {
             renderProfile();
+            renderStats();
             renderDiaryList();
             renderPeopleList('family');
             renderPeopleList('friends');
         }
 
-        function updateStats() {
-            const toBn = (n) => n.toString().replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-            document.getElementById('stat-diary-count').textContent = toBn(appData.diary.length);
-            document.getElementById('stat-family-count').textContent = toBn(appData.family.length);
-            document.getElementById('stat-friends-count').textContent = toBn(appData.friends.length);
-        }
+        // Constellation Canvas Background
+        (() => {
+            const canvas = document.getElementById('constellation-canvas');
+            const ctx = canvas.getContext('2d');
+            let dots = [];
 
-        window.openModal = (id) => {
-            document.getElementById(id).classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        };
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 22000));
+                dots = Array.from({ length: count }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    r: Math.random() * 1.6 + 0.6
+                }));
+            }
 
-        window.closeModal = (id) => {
-            document.getElementById(id).classList.add('hidden');
-            document.body.style.overflow = '';
-        };
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < dots.length; i++) {
+                    const d = dots[i];
+                    d.x += d.vx; d.y += d.vy;
+                    if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                    if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
 
-        window.openConfirmModal = (msg, onYes) => {
-            document.getElementById('confirm-message').textContent = msg;
-            const yesBtn = document.getElementById('confirm-yes-btn');
-            yesBtn.onclick = async () => {
-                closeModal('modal-confirm');
-                await onYes();
-            };
-            openModal('modal-confirm');
-        };
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+                    ctx.fill();
 
-        window.showToast = (message, type = 'info') => {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-cyan-950/95 text-cyan-200 border border-cyan-400/40',
-                error: 'bg-rose-950/95 text-rose-200 border border-rose-400/40',
-                info: 'bg-[#071c26]/95 text-slate-100 border border-cyan-500/30'
-            };
-            const icons = {
-                success: 'fa-circle-check text-cyan-400',
-                error: 'fa-circle-exclamation text-rose-400',
-                info: 'fa-circle-info text-cyan-300'
-            };
-            toast.className = `${colors[type]} px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-up`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type]} shrink-0"></i><span>${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s';
-                setTimeout(() => toast.remove(), 300);
-            }, 3600);
-        };
+                    for (let j = i + 1; j < dots.length; j++) {
+                        const d2 = dots[j];
+                        const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
+                        if (dist < 115) {
+                            ctx.beginPath();
+                            ctx.moveTo(d.x, d.y);
+                            ctx.lineTo(d2.x, d2.y);
+                            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 115) * 0.14})`;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
 
-        initFirebaseFirestore();
+        (async function init() {
+            state = loadState();
+            if (!state.auth.passwordHash) {
+                state.auth.passwordHash = await hashPassword('laboni', state.auth.salt);
+                saveState();
+            }
+            renderProfile();
+            if (sessionStorage.getItem('lelin_vault_unlocked') === '1') {
+                unlockApp();
+            }
+        })();
     </script>
 </body>
 </html>
